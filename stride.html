@@ -1080,6 +1080,39 @@ details.pleg>.pleg-body>.section-label{display:none;}
 .ipd-num{letter-spacing:-0.04em;}
 .startup-logo{letter-spacing:0.06em;font-weight:800;}
 #startupScreen>.startup-btns{margin-bottom:10px;}
+/* ── Tanda 2 ── */
+.vacio-txt{font-size:0.8rem;color:var(--txt2);line-height:1.5;}
+.hm-nota{font-size:0.76rem;color:var(--txt2);margin-top:8px;line-height:1.45;}
+.hm-grid{display:flex;gap:4px;}
+.hm-col{display:flex;flex-direction:column;gap:4px;flex:1;}
+.hm-lbls{flex:0 0 14px;}
+.hm-lbl{height:0;padding-bottom:100%;position:relative;font-size:0.62rem;color:var(--txt2);}
+.hm-lbl{display:flex;align-items:center;}
+.hm-cel{position:relative;border-radius:5px;background:var(--bg3);aspect-ratio:1/1;cursor:pointer;}
+.hm-cel.lv1{background:rgba(31,214,127,.22);} .hm-cel.lv2{background:rgba(31,214,127,.42);} .hm-cel.lv3{background:rgba(31,214,127,.66);} .hm-cel.lv4{background:var(--verde);}
+.hm-cel.fut{opacity:.25;cursor:default;}
+.hm-cel.hoy{box-shadow:0 0 0 1.5px var(--txt) inset;}
+.hm-cel.sel{box-shadow:0 0 0 2px var(--azul);}
+.hm-dot{display:inline-block;width:6px;height:6px;border-radius:50%;}
+.hm-cel .hm-dot{position:absolute;right:3px;top:3px;box-shadow:0 0 0 1.5px var(--bg2);}
+.hm-dot.a{background:var(--amarillo);} .hm-dot.r{background:var(--rojo);}
+.hm-pie{display:flex;justify-content:space-between;align-items:center;font-size:0.66rem;color:var(--txt2);margin-top:8px;gap:6px;flex-wrap:wrap;}
+.hm-ley{display:flex;align-items:center;gap:3px;}
+.hm-ley i{display:inline-block;width:10px;height:10px;border-radius:3px;}
+.hm-ley i.lv1{background:rgba(31,214,127,.22);} .hm-ley i.lv2{background:rgba(31,214,127,.42);} .hm-ley i.lv3{background:rgba(31,214,127,.66);} .hm-ley i.lv4{background:var(--verde);}
+.hm-info{font-size:0.8rem;color:var(--txt2);margin-top:10px;padding:9px 11px;background:var(--bg3);border-radius:10px;min-height:20px;}
+.hm-info b{color:var(--txt);font-weight:600;}
+.lsi-barras{display:flex;flex-direction:column;gap:9px;margin-top:4px;}
+.lsi-fila{display:flex;align-items:center;gap:10px;}
+.lsi-n{width:104px;font-size:0.8rem;color:var(--txt2);flex-shrink:0;}
+.lsi-track{flex:1;height:8px;background:var(--bg3);border-radius:999px;position:relative;}
+.lsi-fill{height:100%;border-radius:999px;transition:width .4s;}
+.lsi-obj{position:absolute;top:-4px;width:2px;height:16px;background:var(--txt);opacity:.55;border-radius:2px;}
+.lsi-v{width:44px;text-align:right;font-size:0.85rem;font-weight:700;font-variant-numeric:tabular-nums;}
+.rts-header{border-radius:var(--r-card)!important;}
+.hm-lbl{height:auto!important;padding:0!important;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:0.6rem;}
+.hm-lbls{justify-content:space-between;}
+.hm-lbls .hm-lbl{aspect-ratio:auto!important;flex:1;}
 
 </style>
 </head>
@@ -4138,8 +4171,240 @@ function initDiseno(){
   });
 }
 
+// ═══════════ STRIDE 2.0 — tanda 2: gráficas nuevas y orden de Test/Historial/Rodilla ═══════════
+function diaLocal(d){d=new Date(d);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function cssVar(n,f){var v=getComputedStyle(document.documentElement).getPropertyValue(n).trim();return v||f;}
+function jsonLS(k,def){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?def:v;}catch(e){return def;}}
+var CH2={};function chart2(id,cfg){if(CH2[id])CH2[id].destroy();var c=document.getElementById(id);if(!c||!window.Chart)return null;CH2[id]=new Chart(c,cfg);return CH2[id];}
+function statMini(v,l,col){return '<div class="stat-box"><div class="val"'+(col?' style="color:'+col+'"':'')+'>'+v+'</div><div class="lbl">'+l+'</div></div>';}
+
+// ── Envolver bloques concretos en un plegable ──
+function envolverPleg(tab,nodos,o){
+  nodos=nodos.filter(Boolean);if(!tab||!nodos.length)return null;
+  var key='pleg-'+o.id,estado=leerPleg();
+  var d=document.createElement('details');d.className='pleg';d.id=key;
+  if(estado.hasOwnProperty(key)?estado[key]:o.abierto)d.open=true;
+  d.innerHTML='<summary><span class="pleg-ico">'+svgIco(o.ico||'pulso')+'</span><span class="pleg-tit"></span>'+svgIco('chev','pleg-chev')+'</summary><div class="pleg-body"></div>';
+  d.querySelector('.pleg-tit').textContent=o.titulo;
+  nodos[0].parentNode.insertBefore(d,nodos[0]);
+  var b=d.querySelector('.pleg-body');nodos.forEach(function(n){b.appendChild(n);});
+  d.addEventListener('toggle',function(){var e=leerPleg();e[key]=d.open;localStorage.setItem('stride_pleg',JSON.stringify(e));if(d.open){setTimeout(function(){window.dispatchEvent(new Event('resize'));},30);if(o.alAbrir)o.alAbrir();}});
+  return d;
+}
+function labelAntes(n){var p=n&&n.previousElementSibling;return p&&p.classList.contains('section-label')?p:null;}
+
+// ── Historial de tests RTS (antes solo se guardaba el último) ──
+function snapshotRTS(rts){
+  var h=getHopEstado(rts),f=getFuerzaEstado(rts);
+  return {hop:h.lsi!=null?h.lsi:null,hopPor:(rts.hop&&rts.hop.porTest)||null,fuerza:f.objetiva?f.lsi:null,rsi:rts.rsi?rts.rsi.score:null};
+}
+function registrarHistRTS(rts,fecha){
+  try{
+    rts=rts||jsonLS('lca_rts',{});
+    var s=snapshotRTS(rts);if(s.hop==null&&s.fuerza==null&&s.rsi==null)return;
+    var hist=jsonLS('lca_rts_hist',[]),u=hist[hist.length-1];
+    if(u&&u.hop===s.hop&&u.fuerza===s.fuerza&&u.rsi===s.rsi)return;
+    s.fecha=fecha||new Date().toISOString();hist.push(s);
+    localStorage.setItem('lca_rts_hist',JSON.stringify(hist));
+  }catch(e){console.warn('histRTS',e);}
+}
+function sembrarHistRTS(){
+  if(jsonLS('lca_rts_hist',[]).length)return;
+  var rts=jsonLS('lca_rts',{});
+  var fechas=[rts.hop,rts.fuerzaObj,rts.rsi].filter(function(x){return x&&x.fecha;}).map(function(x){return x.fecha;}).sort();
+  if(fechas.length)registrarHistRTS(rts,fechas[fechas.length-1]);
+}
+
+// ── 1. Calendario de constancia (12 semanas) ──
+function renderHeatmap(){
+  var cont=document.getElementById('heatmapCont');if(!cont)return;
+  var h=jsonLS('lca_historial',[]),notas=jsonLS('lca_rodilla',[]);
+  var carga={},ses={},mins={},dolor={};
+  h.forEach(function(e){var k=diaLocal(e.date);carga[k]=(carga[k]||0)+cargaSesion(e);ses[k]=(ses[k]||0)+1;mins[k]=(mins[k]||0)+Math.round((e.duration||0)/60);});
+  notas.forEach(function(n){var k=diaLocal(n.fecha);dolor[k]=Math.max(dolor[k]==null?0:dolor[k],n.dolor||0);});
+  var vals=Object.keys(carga).map(function(k){return carga[k];}).sort(function(a,b){return a-b;});
+  var q=function(p){return vals.length?vals[Math.min(vals.length-1,Math.floor(p*vals.length))]:0;};
+  var q1=q(.25),q2=q(.5),q3=q(.75);
+  var hoy=new Date();hoy.setHours(0,0,0,0);
+  var lunes=new Date(hoy);lunes.setDate(hoy.getDate()-((hoy.getDay()+6)%7)-7*11);
+  var dias=['L','M','X','J','V','S','D'];
+  var html='<div class="hm-grid"><div class="hm-col hm-lbls">'+dias.map(function(d,i){return '<div class="hm-lbl">'+(i%2===0?d:'')+'</div>';}).join('')+'</div>';
+  var tot=0,diasAct=0,diasDolor=0,semanas3=0;
+  for(var w=0;w<12;w++){
+    html+='<div class="hm-col">';var sesSem=0;
+    for(var d=0;d<7;d++){
+      var f=new Date(lunes);f.setDate(lunes.getDate()+w*7+d);var k=diaLocal(f);
+      var fut=f>hoy,c=carga[k]||0,lv=!c?0:c<=q1?1:c<=q2?2:c<=q3?3:4,dl=dolor[k];
+      if(!fut&&c){tot+=ses[k];diasAct++;sesSem+=ses[k];}
+      if(!fut&&dl>=3)diasDolor++;
+      var dot=dl==null||dl===0?'':'<span class="hm-dot '+(dl>=3?'r':'a')+'"></span>';
+      html+='<div class="hm-cel lv'+lv+(fut?' fut':'')+(f.getTime()===hoy.getTime()?' hoy':'')+'" data-k="'+k+'">'+dot+'</div>';
+    }
+    if(sesSem>=3)semanas3++;
+    html+='</div>';
+  }
+  html+='</div>';
+  var mesIni=lunes.toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+  html+='<div class="hm-pie"><span>'+mesIni+'</span><span class="hm-ley">Menos<i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i>Más · <span class="hm-dot a"></span> dolor 1-2 · <span class="hm-dot r"></span> ≥3</span></div>';
+  html+='<div id="hmInfo" class="hm-info">Toca un día para ver el detalle</div>';
+  html+='<div class="stats-grid" style="margin-top:10px">'+statMini(tot,'Sesiones')+statMini((diasAct/12).toFixed(1),'Días/semana')+statMini(semanas3+'/12','Semanas ≥3 ses.')+'</div>';
+  if(diasDolor)html+='<div class="hm-nota">'+diasDolor+' día'+(diasDolor>1?'s':'')+' con dolor ≥3 en este periodo.</div>';
+  cont.innerHTML=html;
+  cont.querySelectorAll('.hm-cel:not(.fut)').forEach(function(el){el.addEventListener('click',function(){
+    cont.querySelectorAll('.hm-cel.sel').forEach(function(x){x.classList.remove('sel');});el.classList.add('sel');
+    var k=el.dataset.k,f=new Date(k+'T12:00:00');
+    var t=f.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'short'});
+    var partes=[];if(ses[k])partes.push(ses[k]+' sesión'+(ses[k]>1?'es':'')+' · '+mins[k]+' min · carga '+Math.round(carga[k]));else partes.push('Sin entreno');
+    if(dolor[k]!=null)partes.push('dolor '+dolor[k]+'/10');
+    document.getElementById('hmInfo').innerHTML='<b>'+t.charAt(0).toUpperCase()+t.slice(1)+'</b> · '+partes.join(' · ');
+  });});
+}
+
+// ── 2. Readiness: sueño, estrés y VFC (30 días) ──
+function renderReadinessChart(){
+  var cont=document.getElementById('readinessEvolCont');if(!cont)return;
+  var rd=jsonLS('lca_readiness',[]),corte=diaLocal(Date.now()-29*864e5);
+  var porDia={};rd.forEach(function(r){var k=r.dia||diaLocal(r.fecha);if(k>=corte)porDia[k]=r;});
+  var ks=Object.keys(porDia).sort();
+  if(ks.length<3){cont.innerHTML='<div class="vacio-txt">Registra "Cómo dormiste" unos días más y aquí verás la evolución de sueño, estrés y VFC.</div>';return;}
+  var band=jsonLS('lca_vfc_normal',null);
+  var lab=ks.map(function(k){return new Date(k+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'});});
+  var hrv=ks.map(function(k){return porDia[k].hrv>0?porDia[k].hrv:null;});
+  var sue=ks.map(function(k){return porDia[k].horasSueno||null;});
+  var cal=ks.map(function(k){return porDia[k].calidadSueno||0;});
+  var est=ks.map(function(k){return porDia[k].estres||null;});
+  var med=function(a){a=a.filter(function(x){return x!=null;});return a.length?a.reduce(function(s,v){return s+v;},0)/a.length:null;};
+  var u7=function(a){return a.slice(-7);};
+  var fuera=band&&band.min?hrv.filter(function(v){return v!=null&&(v<band.min||v>band.max);}).length:0;
+  var s7=med(u7(sue)),s30=med(sue),h7=med(u7(hrv)),e7=med(u7(est));
+  var verde=cssVar('--verde','#1FD67F'),amar=cssVar('--amarillo','#F2B53D'),rojo=cssVar('--rojo','#F2645A'),pur=cssVar('--purpura','#A38FF7'),azul=cssVar('--azul','#5C9EF5');
+  var html='<div class="stats-grid">'+statMini(s7!=null?s7.toFixed(1)+'h':'—','Sueño 7 días',s7!=null&&s30!=null&&s7<s30-0.5?amar:null)+statMini(h7!=null?Math.round(h7)+' ms':'—','VFC 7 días',h7!=null&&band&&band.min&&(h7<band.min||h7>band.max)?amar:null)+statMini(e7!=null?e7.toFixed(1)+'/5':'—','Estrés 7 días',e7!=null&&e7>=3.5?amar:null)+'</div>';
+  var hayHrv=hrv.some(function(v){return v!=null;});
+  if(hayHrv)html+='<div class="chart-label" style="margin-top:12px">VFC nocturna'+(band&&band.min?' · tu banda '+band.min+'–'+band.max+' ms':'')+'</div><div class="chart-wrap" style="height:150px"><canvas id="rdHrvChart"></canvas></div>';
+  html+='<div class="chart-label" style="margin-top:8px">Horas de sueño (color = calidad) y estrés</div><div class="chart-wrap" style="height:150px"><canvas id="rdSuenoChart"></canvas></div>';
+  if(band&&band.min&&fuera)html+='<div class="hm-nota">'+fuera+' noche'+(fuera>1?'s':'')+' fuera de tu banda de VFC en los últimos 30 días.</div>';
+  cont.innerHTML=html;
+  var ejes={x:{grid:{display:false},ticks:{maxTicksLimit:6,maxRotation:0}}};
+  if(hayHrv){
+    var ds=[{data:hrv,borderColor:pur,backgroundColor:pur,pointRadius:2.5,tension:.3,spanGaps:true,order:0}];
+    if(band&&band.min){ds.push({data:ks.map(function(){return band.max;}),borderColor:'transparent',pointRadius:0,fill:false,order:2});
+      ds.push({data:ks.map(function(){return band.min;}),borderColor:'transparent',backgroundColor:'rgba(31,214,127,.12)',pointRadius:0,fill:'-1',order:2});}
+    chart2('rdHrvChart',{type:'line',data:{labels:lab,datasets:ds},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{filter:function(i){return i.datasetIndex===0;}}},scales:Object.assign({y:{grace:'10%',ticks:{maxTicksLimit:4}}},ejes)}});
+  }
+  var colCal=cal.map(function(c){return c>=4?verde:c===3?amar:c>0?rojo:cssVar('--bg3','#333');});
+  chart2('rdSuenoChart',{type:'bar',data:{labels:lab,datasets:[
+    {type:'bar',data:sue,backgroundColor:colCal,borderRadius:4,yAxisID:'y',order:2,label:'Sueño (h)'},
+    {type:'line',data:est,borderColor:azul,backgroundColor:azul,pointRadius:2,tension:.3,spanGaps:true,yAxisID:'y1',order:1,label:'Estrés (1-5)'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,labels:{boxWidth:10,boxHeight:10,font:{size:11}}}},
+      scales:Object.assign({y:{min:0,suggestedMax:10,ticks:{maxTicksLimit:4}},y1:{position:'right',min:0,max:5,grid:{display:false},ticks:{stepSize:1}}},ejes)}});
+}
+
+// ── 3. Test: estado actual frente al objetivo + evolución ──
+function renderLSIEvol(){
+  var cont=document.getElementById('lsiEvolCont');if(!cont)return;
+  var rts=jsonLS('lca_rts',{}),s=snapshotRTS(rts);
+  var verde=cssVar('--verde','#1FD67F'),amar=cssVar('--amarillo','#F2B53D'),pur=cssVar('--purpura','#A38FF7'),azul=cssVar('--azul','#5C9EF5'),nar=cssVar('--naranja','#F58C4E');
+  var filas=[];
+  (s.hopPor||[]).forEach(function(x){filas.push({n:HOP_NOMBRES[x.i]+' hop',v:x.lsi,obj:90,u:'%'});});
+  if(!s.hopPor&&s.hop!=null)filas.push({n:'Hop tests (peor)',v:s.hop,obj:90,u:'%'});
+  filas.push({n:'Fuerza (LSI)',v:s.fuerza,obj:90,u:'%'});
+  filas.push({n:'ACL-RSI',v:s.rsi,obj:65,u:''});
+  var html='<div class="chart-label">Estado actual frente al objetivo</div><div class="lsi-barras">';
+  filas.forEach(function(f){
+    var ok=f.v!=null&&f.v>=f.obj,w=f.v==null?0:Math.min(100,f.v/110*100);
+    html+='<div class="lsi-fila"><div class="lsi-n">'+f.n+'</div><div class="lsi-track"><div class="lsi-fill" style="width:'+w+'%;background:'+(ok?verde:amar)+'"></div><div class="lsi-obj" style="left:'+(f.obj/110*100)+'%"></div></div><div class="lsi-v" style="color:'+(f.v==null?'var(--txt2)':ok?verde:amar)+'">'+(f.v==null?'—':f.v+f.u)+'</div></div>';
+  });
+  html+='</div><div class="hm-nota" style="margin-top:6px">La raya marca el objetivo: 90 % de simetría (65 en ACL-RSI). "—" = test aún sin hacer.</div>';
+  var hist=jsonLS('lca_rts_hist',[]),tests=jsonLS('lca_tests',[]).slice().reverse();
+  var pts=[];hist.forEach(function(x){pts.push({f:x.fecha,hop:x.hop,fuerza:x.fuerza,rsi:x.rsi});});
+  tests.forEach(function(t){if(t.score!=null)pts.push({f:t.fecha,func:Math.round(t.score/20*100)});});
+  pts.sort(function(a,b){return a.f<b.f?-1:1;});
+  if(pts.length>=2){
+    html+='<div class="chart-label" style="margin-top:14px">Evolución</div><div class="chart-wrap" style="height:190px"><canvas id="lsiEvolChart"></canvas></div>';
+  } else html+='<div class="vacio-txt" style="margin-top:12px">La gráfica de evolución se irá dibujando con cada test que repitas (hop, fuerza con kilos o ACL-RSI).</div>';
+  cont.innerHTML=html;
+  if(pts.length>=2){
+    var lab=pts.map(function(p){return new Date(p.f).toLocaleDateString('es-ES',{day:'numeric',month:'short'});});
+    var serie=function(k){return pts.map(function(p){return p[k]==null?null:p[k];});};
+    var ds=[{label:'Hop (peor)',data:serie('hop'),borderColor:verde,backgroundColor:verde},{label:'Fuerza LSI',data:serie('fuerza'),borderColor:azul,backgroundColor:azul},
+      {label:'ACL-RSI',data:serie('rsi'),borderColor:pur,backgroundColor:pur},{label:'Test funcional %',data:serie('func'),borderColor:nar,backgroundColor:nar}]
+      .filter(function(d){return d.data.some(function(v){return v!=null;});})
+      .map(function(d){return Object.assign(d,{spanGaps:true,tension:.25,pointRadius:3});});
+    ds.push({label:'Objetivo 90%',data:pts.map(function(){return 90;}),borderColor:'rgba(31,214,127,.5)',borderDash:[5,4],pointRadius:0,borderWidth:1});
+    chart2('lsiEvolChart',{type:'line',data:{labels:lab,datasets:ds},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:10,boxHeight:10,font:{size:11}}}},scales:{y:{min:0,max:110,ticks:{stepSize:25}},x:{grid:{display:false},ticks:{maxTicksLimit:6,maxRotation:0}}}}});
+  }
+}
+
+// ── Montaje en las pestañas ──
+function montarEvolucion(){
+  var tab=document.getElementById('tab-evolucion');if(!tab||tab.dataset.m2)return;tab.dataset.m2='1';
+  var hm=document.createElement('div');hm.className='section-label';hm.style.marginTop='4px';hm.textContent='Constancia · últimas 12 semanas';
+  var hc=document.createElement('div');hc.className='sesion-card';hc.id='heatmapCont';
+  tab.insertBefore(hc,tab.firstElementChild);tab.insertBefore(hm,hc);
+  var anclaje=document.getElementById('evolResumen');var lblRes=labelAntes(anclaje);
+  var rl=document.createElement('div');rl.className='section-label';rl.textContent='Sueño, estrés y VFC · 30 días';
+  var rc=document.createElement('div');rc.className='sesion-card';rc.id='readinessEvolCont';
+  var ref=lblRes||anclaje;if(ref){tab.insertBefore(rl,ref);tab.insertBefore(rc,ref);}else{tab.appendChild(rl);tab.appendChild(rc);}
+  var c1=document.getElementById('comparadorCard');if(c1)c1.style.marginTop='0';
+}
+function montarTest(){
+  var tab=document.getElementById('tab-test');if(!tab||tab.dataset.m2)return;tab.dataset.m2='1';
+  var $=function(id){return document.getElementById(id);};
+  var hdr=tab.querySelector('.rts-header'),crit=$('rtsCriterios');
+  // Lo importante arriba: % preparado y criterios
+  if(hdr){var l=document.createElement('div');l.className='section-label';l.style.marginTop='4px';l.textContent='Vuelta al deporte';tab.insertBefore(l,tab.firstElementChild);tab.insertBefore(hdr,l.nextSibling);if(crit)tab.insertBefore(crit,hdr.nextSibling);}
+  // Evolución de tests (nuevo)
+  var lc=document.createElement('div');lc.id='lsiEvolCont';
+  var ancla=crit?crit.nextSibling:null;tab.insertBefore(lc,ancla);
+  envolverPleg(tab,[lc],{id:'lsiEvol',titulo:'Simetría y confianza: evolución',ico:'curva',abierto:true,alAbrir:renderLSIEvol});
+  var pred=$('predictorBloque'),vent=$('ventanaRetornoBloque'),esc=$('vueltaJuegoBloque');
+  var btnParon=esc&&esc.nextElementSibling&&esc.nextElementSibling.tagName==='BUTTON'?esc.nextElementSibling:null;
+  envolverPleg(tab,[esc,btnParon],{id:'escalera',titulo:'Escalera de vuelta al juego',ico:'ruta',abierto:true});
+  envolverPleg(tab,[pred],{id:'predictor',titulo:'Predictor de vuelta al fútbol',ico:'brujula'});
+  envolverPleg(tab,[vent],{id:'ventana',titulo:'Ventana óptima de retorno',ico:'gauge'});
+  var tl=$('rtsTimelineCard');var tll=labelAntes(tl);if(tll)tll.remove();
+  envolverPleg(tab,[tl],{id:'timeline',titulo:'Cuándo se cumplió cada criterio',ico:'marcador'});
+  var th=$('testHistorialLista');var thl=labelAntes(th);if(thl)thl.remove();
+  envolverPleg(tab,[th],{id:'testsAnt',titulo:'Tests anteriores',ico:'lista'});
+  // Acciones (informe IA, revisión, PDF) al final
+  var ib=$('rtsInformeBtn'),gridBtns=ib&&ib.nextElementSibling&&/grid/.test(ib.nextElementSibling.getAttribute('style')||'')?ib.nextElementSibling:null;
+  [ib,gridBtns,$('rtsInformeBloque')].forEach(function(n){if(n)tab.appendChild(n);});
+}
+function montarHistorial(){
+  var tab=document.getElementById('tab-historial');if(!tab||tab.dataset.m2)return;tab.dataset.m2='1';
+  var kids=Array.prototype.slice.call(tab.children);
+  var iGuard=-1,iFiltro=-1;
+  kids.forEach(function(n,i){if(n.classList.contains('section-label')){if(/guardados/i.test(n.textContent))iGuard=i;if(/filtrar/i.test(n.textContent)&&iFiltro<0)iFiltro=i;}});
+  if(iFiltro<0)return;
+  var añadir=kids.slice(0,iFiltro).filter(function(n){return n.tagName!=='SCRIPT';});
+  // Strava fuera si no está configurado
+  var sd=document.getElementById('stravaDesconectado');
+  if(sd&&!(STRAVA.clientSecret||STRAVA.refreshToken)){var blk=sd.parentElement;if(blk)blk.style.display='none';}
+  añadir.forEach(function(n){if(n.classList.contains('section-label')&&/registro r/i.test(n.textContent))n.style.display='none';});
+  envolverPleg(tab,añadir,{id:'anadir',titulo:'Añadir sesión',ico:'zap',abierto:true});
+  // Filtros + búsqueda en un plegable compacto
+  kids=Array.prototype.slice.call(tab.children);
+  var ini=-1,fin=-1;kids.forEach(function(n,i){if(n.classList.contains('section-label')){if(/filtrar/i.test(n.textContent))ini=i;if(/guardados/i.test(n.textContent))fin=i;}});
+  if(ini>=0&&fin>ini)envolverPleg(tab,kids.slice(ini,fin),{id:'filtros',titulo:'Filtrar y buscar',ico:'lista'});
+  tab.querySelectorAll('details.pleg>.pleg-body>.section-label').forEach(function(l){if(!/registro r/i.test(l.textContent))l.style.display='block';});
+}
+function montarRodilla(){
+  var tab=document.getElementById('tab-rodilla');if(!tab||tab.dataset.m2)return;tab.dataset.m2='1';
+  var hl=document.getElementById('rodillaHistorial');var lbl=labelAntes(hl);if(lbl)lbl.remove();
+  envolverPleg(tab,[hl],{id:'rodillaHist',titulo:'Historial de rodilla',ico:'lista'});
+}
+function initDiseno2(){
+  sembrarHistRTS();
+  montarEvolucion();montarTest();montarHistorial();montarRodilla();
+  var envolver=function(fn,extra){var o=window[fn];if(typeof o!=='function')return;window[fn]=function(){var r=o.apply(this,arguments);try{extra();}catch(e){console.warn(fn,e);}return r;};};
+  envolver('renderEvolucion',function(){renderHeatmap();renderReadinessChart();});
+  envolver('renderRTSProtocolo',function(){renderLSIEvol();});
+  envolver('guardarReadiness',function(){if(document.getElementById('tab-evolucion').classList.contains('activa'))renderReadinessChart();});
+}
+
 window.addEventListener('DOMContentLoaded',function(){
   try{initDiseno();}catch(e){console.warn('initDiseno',e);}
+  try{initDiseno2();}catch(e){console.warn('initDiseno2',e);}
   var t=localStorage.getItem('lca_tema')||'dark';
   document.documentElement.setAttribute('data-theme',t);
   var tb=document.getElementById('themeBtn');if(tb)tb.textContent=t==='dark'?'☀️':'🌙';
@@ -7447,7 +7712,7 @@ function revGuardarFuerza(next){
   if(!RTS_FUERZA.sana||!RTS_FUERZA.op){alert('Valora ambas piernas.');return;}
   var rts=JSON.parse(localStorage.getItem('lca_rts')||'{}');
   rts.fuerza={sana:RTS_FUERZA.sana,op:RTS_FUERZA.op,fecha:new Date().toISOString()};
-  localStorage.setItem('lca_rts',JSON.stringify(rts));
+  localStorage.setItem('lca_rts',JSON.stringify(rts));registrarHistRTS(rts);
   REV.datos.fuerza={sana:RTS_FUERZA.sana,op:RTS_FUERZA.op,lsi:Math.round((RTS_FUERZA.op/RTS_FUERZA.sana)*100)};
   renderRevPaso(next);
 }
@@ -7477,7 +7742,7 @@ function revGuardarRSI(next){
   var score=Math.round(valsCorregidos.reduce(function(s,v){return s+v;},0)/12);
   var rts=JSON.parse(localStorage.getItem('lca_rts')||'{}');
   rts.rsi={score:score,vals:RSI_VALS,valsCorregidos:valsCorregidos,fecha:new Date().toISOString()};
-  localStorage.setItem('lca_rts',JSON.stringify(rts));
+  localStorage.setItem('lca_rts',JSON.stringify(rts));registrarHistRTS(rts);
   REV.datos.rsi={score:score};
   renderRevPaso(next);
 }
@@ -9044,7 +9309,7 @@ function guardarHopEnRTS(pares){
   var rts=JSON.parse(localStorage.getItem('lca_rts')||'{}');
   // lsi = peor test (criterio clínico: cada test ≥90%); media solo informativa
   rts.hop={lsi:hop.min,media:hop.media,porTest:hop.lsis,tests:pares.length,fecha:new Date().toISOString()};
-  localStorage.setItem('lca_rts',JSON.stringify(rts));
+  localStorage.setItem('lca_rts',JSON.stringify(rts));registrarHistRTS(rts);
   return hop;
 }
 function getHopEstado(rtsData){
@@ -9088,7 +9353,7 @@ function guardarFuerzaObjetiva(){
   var unidad=ej==='Dinamometría (fisio)'?'N':'kg';
   var rts=JSON.parse(localStorage.getItem('lca_rts')||'{}');
   rts.fuerzaObj={ejercicio:ej,sana:s,op:o,unidad:unidad,fecha:new Date().toISOString()};
-  localStorage.setItem('lca_rts',JSON.stringify(rts));
+  localStorage.setItem('lca_rts',JSON.stringify(rts));registrarHistRTS(rts);
   var lsi=Math.round((o/s)*100),ok=lsi>=90;
   var el=document.getElementById('fuerzaResultadoInline');
   el.style.display='block';
@@ -9120,7 +9385,7 @@ function guardarFuerzaTest(){
   if(!RTS_FUERZA.sana||!RTS_FUERZA.op){alert('Valora ambas piernas.');return;}
   var rts=JSON.parse(localStorage.getItem('lca_rts')||'{}');
   rts.fuerza={sana:RTS_FUERZA.sana,op:RTS_FUERZA.op,fecha:new Date().toISOString()};
-  localStorage.setItem('lca_rts',JSON.stringify(rts));
+  localStorage.setItem('lca_rts',JSON.stringify(rts));registrarHistRTS(rts);
   cerrarModalRTS('modalFuerza');
   renderRTSProtocolo();
 }
@@ -9199,7 +9464,7 @@ function guardarRSI(){
   var score=Math.round(valsCorregidos.reduce(function(s,v){return s+v;},0)/12);
   var rts=JSON.parse(localStorage.getItem('lca_rts')||'{}');
   rts.rsi={score:score,vals:RSI_VALS,valsCorregidos:valsCorregidos,fecha:new Date().toISOString()};
-  localStorage.setItem('lca_rts',JSON.stringify(rts));
+  localStorage.setItem('lca_rts',JSON.stringify(rts));registrarHistRTS(rts);
   cerrarModalRTS('modalRSI');
   renderRTSProtocolo();
 }
