@@ -1,5 +1,5 @@
 // Stride service worker — sube VERSION cuando cambies este archivo
-const VERSION = 'stride-v2';
+const VERSION = 'stride-v3';
 const APP = ['./', './stride.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 const CDN = ['https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'];
 
