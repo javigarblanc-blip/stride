@@ -27,7 +27,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap');
 [data-theme="dark"]{--bg:#0D0D0D;--bg2:#1A1A1A;--bg3:#2C2C2C;--linea:#333;--txt:#F5F5F5;--txt2:#A0A0A0;--verde:#00C46A;--verde-dark:#009E55;--rojo:#FF4444;--amarillo:#FFD600;--purpura:#AA88FF;--purpura-dark:#7B4FFF;--naranja:#FC4C02;--azul:#3B9EFF;}
 [data-theme="light"]{--bg:#F0F2F5;--bg2:#FFFFFF;--bg3:#E8EBF0;--linea:#D0D5DD;--txt:#1A1A1A;--txt2:#555;--verde:#009E55;--verde-dark:#007A42;--rojo:#CC2222;--amarillo:#B89000;--purpura:#6633CC;--purpura-dark:#4411AA;--naranja:#CC3A00;--azul:#1A7ACC;}
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -1114,6 +1114,228 @@ details.pleg>.pleg-body>.section-label{display:none;}
 .hm-lbls{justify-content:space-between;}
 .hm-lbls .hm-lbl{aspect-ratio:auto!important;flex:1;}
 
+/* ═══════════ STRIDE 3.0 — interfaz ═══════════
+   Verde = acción o selección. Ámbar y rojo = algo que mirar. Morado = IA. Lo demás, neutro. */
+:root{--fd:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--ft:var(--fd);--r-card:16px;--r-ctl:10px;--hd:62px;--nav:62px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sombra:none!important;}
+[data-theme="dark"]{--bg:#08090A;--bg2:#131517;--bg3:#1E2124;--linea:#272B2F;--txt:#F1F3F2;--txt2:#9BA2A6;--sombra:none;}
+[data-theme="light"]{--bg:#F1F3F2;--bg2:#FFFFFF;--bg3:#E3E8E6;--linea:#D5DBD8;--txt:#111514;--txt2:#5A6365;--sombra:none;--verde:#0B8A4D;--verde-dark:#087040;--amarillo:#946500;}
+body{letter-spacing:0;font-feature-settings:normal;padding-bottom:calc(var(--nav) + var(--sab) + 24px);}
+button,input,select,textarea{font-family:var(--ft);}
+button{letter-spacing:0;}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px;}
+.seccion{padding:14px 16px 0;}
+svg.ico{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;flex-shrink:0;}
+svg.ico.si{color:var(--verde);} svg.ico.ojo{color:var(--amarillo);} svg.ico.no{color:var(--rojo);}
+i.pto{display:inline-block;width:.62em;height:.62em;border-radius:50%;vertical-align:.04em;flex-shrink:0;}
+
+/* Cabecera */
+header{position:sticky;top:0;z-index:101;height:calc(var(--hd) + var(--sat));padding:var(--sat) 16px 0;background:var(--bg);gap:11px;}
+.logo-campo{width:34px;height:34px;border-radius:9px;}
+.header-text h1{font-size:1.3rem;font-weight:750;font-stretch:108%;letter-spacing:-.015em;line-height:1.1;}
+.semanas-badge{font-size:.76rem;color:var(--txt2);margin-top:2px;white-space:nowrap;}
+.theme-btn,.glosario-btn{border:none;background:none;border-radius:10px;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;color:var(--txt2);}
+.theme-btn:active,.glosario-btn:active{background:var(--bg3);}
+.theme-btn svg,.glosario-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.header-right{gap:0;margin-right:-8px;}
+
+/* Barra inferior */
+.nav-tabs{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:100;height:calc(var(--nav) + var(--sab));padding:0 4px var(--sab);background:var(--bg2);-webkit-backdrop-filter:none;backdrop-filter:none;border:none;border-top:1px solid var(--linea);}
+button.nav-tab{background:none;border:none;justify-content:center;gap:4px;padding:0;color:var(--txt2);}
+.nav-tab .nav-tab-lbl{max-height:none;opacity:1;overflow:visible;font-size:.72rem;font-weight:600;line-height:1;color:inherit;}
+.nav-tab-ico svg{width:23px;height:23px;}
+.nav-tab.active,.nav-tab.active .nav-tab-lbl{color:var(--txt);}
+.nav-tab.active .nav-tab-ico{color:var(--verde);}
+.chat-badge-notif{top:9px;right:calc(50% - 17px);}
+
+/* Selector dentro de Rodilla y Progreso */
+.subnav{display:none;gap:3px;margin:4px 16px 2px;padding:3px;background:var(--bg3);border-radius:12px;}
+.subnav.ver{display:flex;}
+.subnav button{flex:1;border:none;background:none;color:var(--txt2);font-size:.86rem;font-weight:600;min-height:38px;border-radius:9px;}
+.subnav button.on{background:var(--bg2);color:var(--txt);}
+[data-theme="dark"] .subnav button.on{background:#33383C;}
+
+/* Títulos: sin mayúsculas ni espaciado */
+.section-label,.pleg-grupo-tit{font-size:1.02rem;font-weight:700;letter-spacing:-.01em;text-transform:none;color:var(--txt);margin:28px 0 10px;}
+.sesion-card .section-label,.entreno-card-body .section-label,details.pleg .section-label,.reg-manual-card .section-label{font-size:.86rem;font-weight:600;color:var(--txt2);}
+.chart-label,.dash-card-label,.informe-stat .l,.entreno-progreso-label,.semaforo-lbl,.fase-badge,.entreno-tipo-badge,.dolor-tipo-badge,.gemelo-prediccion .label,.rts-header *{text-transform:none!important;letter-spacing:0!important;}
+.chart-label{font-size:.8rem;font-weight:600;margin-bottom:6px;}
+.seccion h3{font-family:var(--fd)!important;font-size:1.02rem!important;}
+
+/* Goniómetro: el índice del día leído como un ángulo de rodilla */
+.gonio{position:relative;flex-shrink:0;}
+.gonio svg{display:block;width:100%;height:auto;overflow:visible;}
+.gonio line{stroke:var(--linea);stroke-width:2.4;stroke-linecap:round;}
+[data-theme="light"] .gonio line{stroke:#C9D0CD;}
+.gonio.ok line.on{stroke:var(--verde);} .gonio.warn line.on{stroke:var(--amarillo);} .gonio.alert line.on{stroke:var(--rojo);}
+.gonio b{position:absolute;left:0;right:0;top:50%;transform:translateY(-52%);text-align:center;font-weight:750;font-stretch:112%;letter-spacing:-.04em;line-height:1;color:var(--txt);font-variant-numeric:tabular-nums;}
+.hoy-hero{background:var(--bg2);border-radius:20px;padding:18px 16px 16px;margin-bottom:10px;}
+.hoy-top{display:flex;align-items:center;gap:18px;}
+.hoy-top .gonio{width:128px;} .hoy-top .gonio b{font-size:2.7rem;}
+.hoy-estado{font-size:1.32rem;font-weight:750;font-stretch:106%;letter-spacing:-.02em;line-height:1.15;}
+.hoy-sub{font-size:.84rem;color:var(--txt2);margin-top:5px;line-height:1.4;}
+.hoy-comp{display:flex;gap:10px;margin-top:16px;}
+.hoy-comp>div{flex:1;min-width:0;}
+.hoy-comp .t{height:4px;border-radius:2px;background:var(--bg3);overflow:hidden;}
+.hoy-comp .t i{display:block;height:100%;border-radius:2px;}
+.hoy-comp span{display:block;font-size:.72rem;color:var(--txt2);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#dashboardBloque>.section-label:first-child{display:none;}
+
+/* Indicadores: un solo panel, no cuatro tarjetas */
+.dashboard{gap:0;margin-bottom:10px;background:none;}
+.dash-card{border:none!important;border-radius:0!important;padding:13px 14px!important;background:var(--bg2);}
+.dash-card:nth-child(1){border-radius:var(--r-card) 0 0 0!important;border-right:1px solid var(--linea)!important;border-bottom:1px solid var(--linea)!important;}
+.dash-card:nth-child(2){border-radius:0 var(--r-card) 0 0!important;border-bottom:1px solid var(--linea)!important;}
+.dash-card:nth-child(3){border-radius:0 0 0 var(--r-card)!important;border-right:1px solid var(--linea)!important;}
+.dash-card:nth-child(4){border-radius:0 0 var(--r-card) 0!important;}
+.dash-card::before{display:none;}
+.dash-card-label{font-size:.8rem;font-weight:500;padding:0;margin:0;}
+.dash-card-val,.dash-card-val.ok{color:var(--txt);}
+.dash-card-val{font-size:1.65rem;font-weight:700;font-stretch:108%;margin-top:6px;}
+.dash-card-sub{font-size:.78rem;margin-top:4px;}
+.dash-alerta-box,.dash-alerta-box.ok,.dash-alerta-box.warn,.dash-alerta-box.alert{border:none!important;color:var(--txt)!important;line-height:1.45;padding:12px 14px!important;}
+#dashboardGrid>.dash-alerta-box{margin-top:10px;}
+.dash-alerta-box.ok svg.ico{color:var(--verde);} .dash-alerta-box.warn svg.ico{color:var(--amarillo);} .dash-alerta-box.alert svg.ico{color:var(--rojo);}
+.dash-alerta-box>span:first-child{margin-top:.08em;}
+
+/* Tarjetas: planas, el fondo separa; el borde se reserva para lo que avisa */
+.plan-card,.clima-card,.setup-card,.test-card,.reactividad-card,.cadencia-card,.acwr-card,.fatiga-card,.gemelo-card,.proyeccion-card,.entreno-card,.valoracion-form,.resumen-semanal-card,.revision-resumen-card,.sesion-card,.nota-rodilla-form,details.pleg,.rts-header{border-color:transparent!important;box-shadow:none!important;}
+.seccion div[style*="background:var(--bg2)"][style*="border:1px solid var(--linea)"]{border-color:transparent!important;}
+.nota-rodilla-form{background:var(--bg2);border-radius:var(--r-card);padding:16px;}
+.rts-header{background:var(--bg2);}
+.rts-criterio,.rts-criterio.ok,.rts-criterio.warn,.rts-criterio.alert{border-color:transparent;}
+.rts-criterio-ico{width:34px;height:34px;border-radius:9px;background:var(--bg3);display:flex;align-items:center;justify-content:center;color:var(--txt2);}
+details.pleg>summary .pleg-ico{background:none;width:22px;color:var(--txt2);}
+details.pleg>summary .pleg-ico svg{width:20px;height:20px;}
+details.pleg>summary{min-height:54px;}
+
+/* Botones: uno principal por pantalla, el resto neutros */
+.setup-save-btn,.guardar-nota-btn,.guardar-btn{background:var(--verde)!important;color:#04120A!important;}
+.setup-save-btn[style*="bg3"],.setup-save-btn[style*="var(--bg3)"]{background:var(--bg3)!important;color:var(--txt)!important;border:none!important;}
+[data-theme="light"] :is(.setup-save-btn:not([style*="bg3"]),.guardar-nota-btn,.guardar-btn,.startup-btn-main,.plan-generar-btn,.entreno-btn-hecho,.rts-guardar-btn,.reg-guardar-btn){color:#fff!important;}
+.guardar-nota-btn{width:100%;min-height:48px;border:none;border-radius:var(--r-ctl);font-weight:650;font-size:.95rem;}
+.generar-btn{box-shadow:none;min-height:52px;}
+#sorprendeBtn{background:var(--bg3)!important;border:none!important;color:var(--txt)!important;}
+#prevencionBloque .setup-save-btn{background:var(--bg3)!important;color:var(--txt)!important;}
+.accion-btn,.analisis-btn,.filtro-btn,.rts-criterio-btn{border-color:transparent;background:var(--bg3);color:var(--txt);min-height:38px;}
+.plan-generar-btn{min-height:38px;border-radius:var(--r-ctl);flex-shrink:0;}
+.plan-header{gap:12px;}
+.plan-titulo{color:var(--txt);font-size:1.02rem;}
+
+/* Selección */
+.clima-opt,.foco-btn,.filtro-btn{color:var(--txt);min-height:38px;}
+#planDiasRow{display:grid!important;grid-template-columns:repeat(7,1fr);gap:5px!important;}
+#planDiasRow .foco-btn{padding:0;border-radius:var(--r-ctl)!important;text-align:center;}
+.tiempo-btn{border-radius:var(--r-ctl)!important;color:var(--txt);min-height:44px;}
+.dolor-scale{gap:4px;}
+.dolor-btn{min-height:42px;border-color:transparent;border-radius:var(--r-ctl);color:var(--txt);font-size:.95rem;}
+.dolor-btn.sel-verde{background:var(--verde)!important;color:#04120A;} .dolor-btn.sel-amarillo{background:var(--amarillo)!important;color:#1A1300;} .dolor-btn.sel-rojo{background:var(--rojo)!important;color:#1F0503;}
+[data-theme="light"] :is(.dolor-btn.sel-verde,.dolor-btn.sel-amarillo,.dolor-btn.sel-rojo){color:#fff;}
+#dolorScale{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;} #dolorScale .dolor-btn{min-width:0;}
+.inflamacion-btn{min-height:42px;border-color:transparent;border-radius:var(--r-ctl);color:var(--txt);font-size:.8rem;}
+.inflamacion-btn.active{background:var(--t-verde)!important;border-color:rgba(31,214,127,.45);color:var(--verde);}
+.inflamacion-btn.active:not([data-v="ninguna"]){background:var(--t-amarillo)!important;border-color:rgba(242,181,61,.5);color:var(--amarillo);}
+.cuando-opt{border-color:transparent;padding:11px 12px;align-items:center;}
+.cuando-label{color:var(--txt);font-size:.88rem;}
+.cuando-tipo{font-style:normal;}
+.cuando-check{width:20px;height:20px;border-radius:6px;border-color:var(--txt2);margin:0;}
+.dolor-tipo-badge,.dolor-tipo-badge[class]{border:none!important;background:none!important;padding:0!important;margin:0!important;font-weight:600;font-size:.74rem;}
+
+/* Carga de la semana */
+.semaforo{gap:3px;padding:3px;background:var(--bg3);border-radius:12px;margin-bottom:0;}
+.semaforo-icono{display:none;}
+.semaforo-luz{border:none;background:none;border-radius:9px!important;padding:10px 4px;}
+.semaforo-lbl{font-size:.88rem;font-weight:600;}
+.semaforo-luz.activa-verde{background:var(--verde)!important;} .semaforo-luz.activa-amarilla{background:var(--amarillo)!important;} .semaforo-luz.activa-roja{background:var(--rojo)!important;}
+.semaforo-luz[class*="activa-"] .semaforo-lbl{color:#0B0D0C;font-weight:700;}
+[data-theme="light"] .semaforo-luz[class*="activa-"] .semaforo-lbl{color:#fff;}
+.semaforo-msg{background:none;border:none;padding:10px 0 0;margin:0;font-size:.84rem;}
+#semaforoBloque{background:var(--bg2);border-radius:var(--r-card);padding:16px;margin-bottom:12px;}
+#semaforoBloque .section-label{margin:0 0 12px;}
+
+/* Sueño de hoy */
+.sue-top{display:flex;justify-content:space-between;align-items:center;}
+.sue-top button{background:none;border:none;color:var(--verde);font-size:.86rem;font-weight:600;padding:8px 0 8px 14px;margin:-8px 0;}
+.sue-g{display:flex;margin-top:4px;}
+.sue-g>div{flex:1;} .sue-g b{display:block;font-size:1.2rem;font-weight:700;font-stretch:106%;font-variant-numeric:tabular-nums;} .sue-g small{font-size:.76rem;color:var(--txt2);} .sue-g b span{font-size:.8rem;font-weight:500;color:var(--txt2);}
+#readinessBloque.hecho>h3{display:none;}
+
+/* Hitos */
+.hitos-linea{top:24px;} .hito{width:84px;}
+.hito-texto,.hito.superado .hito-texto{color:var(--txt2);max-width:80px;} .hito.superado .hito-semana{color:var(--txt2);}
+.hito.superado .hito-punto{background:var(--txt2);border-color:var(--txt2);}
+.hito.actual .hito-punto{background:var(--verde);border-color:var(--verde);box-shadow:0 0 0 4px var(--t-verde);}
+.hito.actual .hito-semana,.hito.actual .hito-texto{color:var(--txt);font-weight:600;}
+
+/* Historial */
+.entreno-card-header{padding:14px 16px;align-items:center;}
+.entreno-tipo-badge{border:none!important;background:none!important;padding:0!important;font-size:.8rem!important;font-weight:600;margin-bottom:3px;}
+.entreno-fecha{font-size:1.1rem;font-stretch:106%;} .entreno-fecha small{font-size:.78rem;margin-top:3px;font-stretch:100%;}
+.stat-mini .val,.act-stat .v{color:var(--txt);}
+.stats-grid{gap:0;background:var(--bg3);border-radius:12px;padding:4px 0;}
+.stats-grid .stat-box{background:none;border-radius:0;}
+.pleg-body>[class*="-card"] .stats-grid{background:var(--bg2);}
+
+/* Chat a pantalla completa, con el campo siempre a la vista */
+#tab-chat{height:calc(100vh - var(--hd) - var(--nav) - var(--sat) - var(--sab));height:calc(100dvh - var(--hd) - var(--nav) - var(--sat) - var(--sab));padding:0;}
+body:has(#tab-chat.activa){padding-bottom:calc(var(--nav) + var(--sab));}
+.chat-header{background:var(--bg);padding:6px 16px 12px;}
+.chat-avatar{display:none;}
+.chat-header-info{display:flex;align-items:baseline;gap:10px;}
+.chat-header-nombre{font-size:.92rem;} .chat-header-estado{color:var(--txt2);}
+.chat-pill,.chat-pill.ok{border:none;background:var(--bg3);color:var(--txt);font-weight:600;padding:4px 9px;}
+.chat-pill.warn,.chat-pill.alert{border:none;}
+.chat-burbuja{font-size:.92rem;line-height:1.5;padding:11px 14px;border-radius:16px;}
+.chat-burbuja.ia{border:none;} .chat-burbuja.user{background:var(--verde);color:#04120A;}
+[data-theme="light"] .chat-burbuja.user{color:#fff;}
+.chat-sugerencias{flex-wrap:nowrap;overflow-x:auto;padding:8px 16px;}
+.chat-sugerencia{border:none;background:var(--bg3);color:var(--txt);font-size:.82rem;padding:9px 13px;flex-shrink:0;}
+.chat-input-wrap{padding:8px 16px 12px;border:none;}
+.chat-input{border-color:transparent;background:var(--bg3);border-radius:20px!important;font-size:1rem;}
+.chat-send{width:44px;height:44px;} .chat-send svg{width:20px;height:20px;stroke:#04120A;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+[data-theme="light"] .chat-send svg{stroke:#fff;}
+
+/* Pantalla de inicio */
+#startupScreen{justify-content:flex-start;padding-top:calc(var(--sat) + 40px);}
+#startupScreen::before,#startupScreen::after{content:'';flex:1;}
+.startup-logo{font-size:1.3rem;font-weight:750;font-stretch:112%;letter-spacing:-.01em;color:var(--txt);}
+.startup-sub{margin-bottom:22px;font-size:.86rem;}
+.ipd-card,.ipd-card.ok,.ipd-card.warn,.ipd-card.alert{border:none!important;background:none;padding:0 0 10px!important;}
+.ipd-greeting{display:none;}
+.ipd-centro{flex-direction:column;gap:8px;text-align:center;margin-bottom:22px;}
+.ipd-num-wrap .gonio{width:200px;} .ipd-num-wrap .gonio b{font-size:4.3rem;}
+.ipd-num-wrap>.ipd-num{display:none;}
+.ipd-estado,.ipd-estado[class]{font-size:1.6rem;font-weight:750;font-stretch:106%;letter-spacing:-.02em;color:var(--txt);}
+.ipd-estado-desc{font-size:.9rem;}
+.ipd-barra-row{min-height:22px;} .ipd-barra-lbl{font-size:.82rem;width:86px!important;} .ipd-barra-track{height:4px;}
+.ipd-barra-val,.ipd-barra-val.ok{font-size:.82rem;color:var(--txt);}
+.startup-btn-main,.startup-btn-sec{min-height:52px;border-radius:12px;font-size:1rem;font-weight:650;color:#04120A;}
+.startup-btn-sec,.startup-btn-sec.fisio{background:var(--bg3);border:none;color:var(--txt);}
+.momento-card{border-color:transparent;border-radius:12px;}
+.startup-skip{text-decoration:none;font-size:.86rem;font-weight:600;margin-top:8px;}
+
+/* Entrenamiento guiado */
+.entreno-ej-nombre{font-size:2rem;font-weight:750;font-stretch:104%;letter-spacing:-.025em;}
+.entreno-ej-param{color:var(--txt);border:none;background:var(--bg3);}
+.entreno-ej-desc{font-size:.95rem;}
+.entreno-btn-saltar,.entreno-salir,.entreno-descanso-skip{border:none;background:var(--bg3);color:var(--txt);}
+.entreno-transicion-countdown,.entreno-descanso-num,.entreno-transicion-titulo{font-stretch:110%;font-variant-numeric:tabular-nums;letter-spacing:-.03em;}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
+
+/* Remates */
+[style*="text-transform:uppercase"],[style*="text-transform: uppercase"],.momento-label{text-transform:none!important;letter-spacing:0!important;}
+#tab-clinico>.pleg-grupo-tit:first-of-type{margin-top:4px;}
+#sesionCard .nota-input{margin-bottom:0;}
+#startupPredictorLine>div{border-color:transparent!important;background:var(--bg2)!important;}
+.rts-criterio-nombre span,.rts-criterio-nombre [class*="badge"]{border:none!important;background:none!important;color:var(--txt2)!important;font-weight:500!important;padding:0 0 0 2px!important;}
+#resultadoDiv,#formSection,#importPreview,#testFormBloque,#testResultadoBloque{scroll-margin-top:calc(var(--hd) + var(--sat) + 10px);}
+#resultadoDiv{padding:4px 0 8px;}
+.sesion-card:has(>#formSection[style*="none"]){display:none;}
+[data-theme="light"] .momento-num,[data-theme="light"] .momento-label{color:var(--txt)!important;}
+.resultado-header{flex-direction:column;gap:12px;}
+.resultado-titulo{font-size:1.45rem;letter-spacing:-.02em;}
+.resultado-acciones{justify-content:flex-start;width:100%;} .resultado-acciones .accion-iniciar{flex:1;}
+.fase-bloque{border:none;border-radius:var(--r-card);} .fase-badge,.fase-badge[class]{border:none;background:none!important;padding:0;font-size:.92rem;}
+.param-tag{border:none;color:var(--txt);padding:4px 8px;}
 </style>
 </head>
 <body>
@@ -1125,7 +1347,7 @@ details.pleg>.pleg-body>.section-label{display:none;}
 
 <!-- ═══ STARTUP SCREEN ═══ -->
 <div id="startupScreen">
-  <div class="startup-logo">STRIDE</div>
+  <div class="startup-logo">Stride</div>
   <div class="startup-sub" id="startupSubtitulo">Recuperación LCA · Vuelta al fútbol</div>
   <div class="ipd-card" id="startupEstado">
     <div class="ipd-greeting" id="startupGreeting">Analizando tu estado...</div>
@@ -1144,7 +1366,7 @@ details.pleg>.pleg-body>.section-label{display:none;}
   <div class="startup-btns" id="startupBtns"></div>
   <div id="momentoCard" style="width:100%;max-width:340px;display:none;margin-bottom:8px"></div>
   <div id="startupPredictorLine" style="width:100%;max-width:340px;display:none"></div>
-  <div class="startup-skip" onclick="cerrarStartup()">Entrar a la app →</div>
+  <div class="startup-skip" onclick="cerrarStartup()">Entrar a la app</div>
 </div>
 
 <header>
@@ -1158,29 +1380,23 @@ details.pleg>.pleg-body>.section-label{display:none;}
     </svg>
   </div>
   <div class="header-text">
-    <h1><span>Stride</span></h1>
-    <p>Recuperación LCA</p>
+    <h1 id="tituloPantalla">Hoy</h1>
+    <div class="semanas-badge" id="semanasBadge" style="display:none">Semana <span id="semanasNum">—</span> desde la operación</div>
   </div>
   <div class="header-right">
-    <button class="glosario-btn" onclick="abrirGlosario()" title="Glosario">❓</button>
-    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
-    <div class="semanas-badge" id="semanasBadge" style="display:none">
-      <div class="num" id="semanasNum">—</div>
-      <div class="lbl">sem<br>post-op</div>
-    </div>
+    <button class="glosario-btn" onclick="abrirGlosario()" aria-label="Glosario">❓</button>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Cambiar entre tema claro y oscuro"></button>
   </div>
 </header>
 
-<div class="nav-tabs">
-  <div class="nav-tab active" onclick="showTab('entrenar')"><div class="nav-tab-ico">⚡</div><div class="nav-tab-lbl">Entrenar</div></div>
-  <div class="nav-tab" onclick="showTab('chat')"><div class="nav-tab-ico">💬</div><div class="nav-tab-lbl">Fisio</div></div>
-  <div class="nav-tab" onclick="showTab('historial')"><div class="nav-tab-ico">📋</div><div class="nav-tab-lbl">Historial</div></div>
-  <div class="nav-tab" onclick="showTab('evolucion')"><div class="nav-tab-ico">📈</div><div class="nav-tab-lbl">Evolución</div></div>
-  <div class="nav-tab" onclick="showTab('clinico')"><div class="nav-tab-ico">🔬</div><div class="nav-tab-lbl">Clínico</div></div>
-  <div class="nav-tab" onclick="showTab('rodilla')"><div class="nav-tab-ico">🦵</div><div class="nav-tab-lbl">Rodilla</div></div>
-  <div class="nav-tab" onclick="showTab('test')"><div class="nav-tab-ico">🩺</div><div class="nav-tab-lbl">Test</div></div>
-  <div class="nav-tab" onclick="showTab('datos')"><div class="nav-tab-ico">💾</div><div class="nav-tab-lbl">Datos</div></div>
-</div>
+<nav class="nav-tabs" aria-label="Secciones">
+  <button type="button" class="nav-tab" data-g="hoy" data-ico="zap" onclick="irGrupo('hoy')"><span class="nav-tab-ico"></span><span class="nav-tab-lbl">Hoy</span></button>
+  <button type="button" class="nav-tab" data-g="rodilla" data-ico="hueso" onclick="irGrupo('rodilla')"><span class="nav-tab-ico"></span><span class="nav-tab-lbl">Rodilla</span></button>
+  <button type="button" class="nav-tab" data-g="progreso" data-ico="tendencia" onclick="irGrupo('progreso')"><span class="nav-tab-ico"></span><span class="nav-tab-lbl">Progreso</span></button>
+  <button type="button" class="nav-tab" data-g="chat" data-ico="chat" onclick="showTab('chat')"><span class="nav-tab-ico"></span><span class="nav-tab-lbl">Fisio</span></button>
+  <button type="button" class="nav-tab" data-g="datos" data-ico="datos" onclick="irGrupo('datos')"><span class="nav-tab-ico"></span><span class="nav-tab-lbl">Datos</span></button>
+</nav>
+<div class="subnav" id="subnav"></div>
 
 <!-- ═══ CHAT FISIO IA ═══ -->
 <div class="seccion" id="tab-chat">
@@ -1198,7 +1414,7 @@ details.pleg>.pleg-body>.section-label{display:none;}
   <div class="chat-sugerencias" id="chatSugerencias"></div>
   <div class="chat-input-wrap">
     <textarea class="chat-input" id="chatInput" placeholder="Cuéntame cómo está la rodilla..." rows="1" onkeydown="chatKeyDown(event)" oninput="autoResizeChat(this)"></textarea>
-    <button class="chat-send" id="chatSendBtn" onclick="chatEnviar()">▶</button>
+    <button class="chat-send" id="chatSendBtn" onclick="chatEnviar()" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
   </div>
 </div>
 
@@ -1296,10 +1512,10 @@ details.pleg>.pleg-body>.section-label{display:none;}
     <div class="section-label">Plan semanal</div>
     <div class="plan-card">
       <div class="plan-header">
-        <span class="plan-titulo">🗓 Tu semana de entrenamiento</span>
+        <span class="plan-titulo">Elige tus días</span>
         <button class="plan-generar-btn" id="planBtn" onclick="generarPlanSemanalOptimo()">Generar plan</button>
       </div>
-      <div style="font-size:0.72rem;color:var(--txt2);margin-bottom:6px">¿Qué días quieres entrenar?</div>
+      <div style="font-size:0.72rem;color:var(--txt2);margin-bottom:6px">Días en los que quieres entrenar</div>
       <div id="planDiasRow" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
         <button type="button" class="foco-btn plan-dia-btn" data-dia="1">Lu</button>
         <button type="button" class="foco-btn plan-dia-btn" data-dia="2">Ma</button>
@@ -1381,7 +1597,7 @@ details.pleg>.pleg-body>.section-label{display:none;}
       <div class="material-item" data-val="Vallas de saltos"><div class="material-check"><svg width="10" height="8" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><span class="material-label">Vallas</span></div>
       <div class="material-item" data-val="Escaleras subir y bajar"><div class="material-check"><svg width="10" height="8" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><span class="material-label">Escaleras</span></div>
     </div>
-    <div class="section-label">Que trabajar hoy</div>
+    <div class="section-label">Qué trabajar hoy</div>
     <div class="foco-row" id="focoRow">
       <button class="foco-btn active" data-val="Agilidad y cambios de direccion">Agilidad</button>
       <button class="foco-btn active" data-val="Cambios de ritmo y velocidad">Velocidad</button>
@@ -1390,7 +1606,7 @@ details.pleg>.pleg-body>.section-label{display:none;}
       <button class="foco-btn" data-val="Control con balon de futbol y tecnica">Balón</button>
       <button class="foco-btn" data-val="Cardio y resistencia aerobica">Cardio</button>
     </div>
-    <div class="section-label">Como estas hoy (opcional)</div>
+    <div class="section-label">Cómo estás hoy (opcional)</div>
     <div id="planCargaHint" style="display:none;font-size:0.8rem;color:var(--purpura);background:var(--bg2);border:1px solid var(--purpura);border-radius:12px;padding:7px 10px;margin-bottom:8px"></div>
     <textarea class="nota-input" id="notaInput" placeholder="Ej: rodilla cargada, quiero ir fuerte..."></textarea>
     <button class="generar-btn" id="generarBtn" onclick="generarRutina()">
@@ -1564,7 +1780,7 @@ details.pleg>.pleg-body>.section-label{display:none;}
         </div>
       </div>
     </div>
-    <div style="font-size:0.8rem;color:var(--txt2);margin-bottom:6px">Inflamacion</div>
+    <div style="font-size:0.8rem;color:var(--txt2);margin-bottom:6px">Inflamación</div>
     <div class="inflamacion-row">
       <button class="inflamacion-btn active" data-v="ninguna" onclick="setInflamacion('ninguna')">Ninguna</button>
       <button class="inflamacion-btn" data-v="leve" onclick="setInflamacion('leve')">Leve</button>
@@ -1971,7 +2187,7 @@ details.pleg>.pleg-body>.section-label{display:none;}
 <div class="seccion" id="tab-datos">
   <div style="background:var(--t-rojo);border:1px solid var(--rojo);border-radius:14px;padding:13px;margin-bottom:16px">
     <div style="font-family:var(--fd);font-size:0.9rem;font-weight:700;color:var(--rojo);margin-bottom:5px">Importante</div>
-    <div style="font-size:0.8rem;color:var(--rojo-txt);line-height:1.6">Los datos se guardan en el dispositivo. Si desinstala la app o cambia de movil los perdera. Haz un backup regularmente exportando tus datos.</div>
+    <div style="font-size:0.8rem;color:var(--rojo-txt);line-height:1.6">Los datos se guardan en el dispositivo. Si desinstalas la app o cambias de móvil, los perderás. Haz un backup regularmente exportando tus datos.</div>
   </div>
 
   <div class="section-label">Claves y conexión</div>
@@ -2041,7 +2257,7 @@ details.pleg>.pleg-body>.section-label{display:none;}
 function getCfg(){try{return JSON.parse(localStorage.getItem('stride_cfg')||'{}');}catch(e){return {};}}
 var API_KEY=getCfg().apiKey||'';
 var STRAVA={clientId:getCfg().stravaClientId||'261388',clientSecret:getCfg().stravaSecret||'',accessToken:null,refreshToken:null,tokenExpiry:0};
-var HITOS=[{s:0,t:'Operacion'},{s:2,t:'Inicio fisio'},{s:6,t:'Carga completa'},{s:12,t:'Bici estatica'},{s:16,t:'Trote suave'},{s:20,t:'Carrera continua'},{s:24,t:'Cambios direccion'},{s:28,t:'Saltos/sprints'},{s:32,t:'Criterios RTS'},{s:36,t:'Entreno equipo'},{s:40,t:'Competir (9 m)'},{s:52,t:'Rendimiento pleno'}];
+var HITOS=[{s:0,t:'Operación'},{s:2,t:'Inicio fisio'},{s:6,t:'Carga completa'},{s:12,t:'Bici estática'},{s:16,t:'Trote suave'},{s:20,t:'Carrera continua'},{s:24,t:'Cambios de dirección'},{s:28,t:'Saltos/sprints'},{s:32,t:'Criterios RTS'},{s:36,t:'Entreno equipo'},{s:40,t:'Competir (9 m)'},{s:52,t:'Rendimiento pleno'}];
 var TIPOS={
   // Strava
   Run:{b:'tipo-running',i:'🏃',n:'Carrera'},Running:{b:'tipo-running',i:'🏃',n:'Carrera'},Jogging:{b:'tipo-running',i:'🏃',n:'Carrera'},
@@ -3687,7 +3903,7 @@ function calcularMomento(){
   }
 
   var total=vDolor+vCarga+vPsico+vConsistencia;
-  var label=total>=70?'EN RACHA':total>=30?'PROGRESANDO':total>=0?'ESTABLE':total>=-30?'SEÑALES MIXTAS':'REVISIÓN NECESARIA';
+  var label=total>=70?'En racha':total>=30?'Progresando':total>=0?'Estable':total>=-30?'Señales mixtas':'Revisión necesaria';
   var color=total>=70?'var(--verde)':total>=30?'#7FD4A0':total>=0?'var(--txt)':total>=-30?'var(--amarillo)':'var(--rojo)';
   var frase=total>=70?'Llevas días con todo mejorando. Buen momento para consolidar carga.':
              total>=30?'Progresión positiva. Mantén el ritmo.':
@@ -3928,11 +4144,13 @@ function iniciarStartup(){
   var numEl=document.getElementById('ipdNum');
   numEl.textContent=ipd.ipd;
   numEl.className='ipd-num '+ipd.estado;
+  var gw=numEl.parentNode,gv=gw.querySelector('.gonio');if(gv)gv.remove();
+  gw.insertAdjacentHTML('beforeend',gonio(ipd.ipd,ipd.ipd>=75?'ok':ipd.ipd>=40?'warn':'alert'));
 
   var estadoEl=document.getElementById('ipdEstado');
   estadoEl.className='ipd-estado '+ipd.estado;
-  var estadoTxt=ipd.ipd>=90?'ÓPTIMO':ipd.ipd>=75?'LISTO':ipd.ipd>=60?'PRECAUCIÓN':ipd.ipd>=40?'VIGILANCIA':'DESCANSAR';
-  estadoEl.textContent='IPD · '+estadoTxt;
+  var estadoTxt=ipd.ipd>=90?'Día óptimo':ipd.ipd>=75?'Listo':ipd.ipd>=60?'Con precaución':ipd.ipd>=40?'Solo suave':'Mejor descansa';
+  estadoEl.textContent=estadoTxt;
   document.getElementById('ipdDesc').textContent=ipd.estadoDesc;
 
   // Barras de componentes
@@ -3979,7 +4197,7 @@ function iniciarStartup(){
     btnsHtml+='<button class="startup-btn-main" onclick="cerrarStartup();usarSesionHoy(\''+sesionHoy.tipo+'\','+(sesionHoy.duracion_min||40)+')">▶ Generar sesión de hoy</button>';
     btnsHtml+='<button class="startup-btn-sec fisio" onclick="cerrarStartup();showTab(\'chat\')">💬 Hablar con el fisio</button>';
   } else {
-    btnsHtml+='<button class="startup-btn-main" onclick="cerrarStartup()">⚡ Entrar a Entrenar</button>';
+    btnsHtml+='<button class="startup-btn-main" onclick="cerrarStartup()">Empezar</button>';
     btnsHtml+='<button class="startup-btn-sec fisio" onclick="cerrarStartup();showTab(\'chat\')">💬 Hablar con el fisio</button>';
   }
   document.getElementById('startupBtns').innerHTML=btnsHtml;
@@ -4154,15 +4372,125 @@ function agruparAvisos(){
 }
 function programarAgrupar(){clearTimeout(window._agrT);window._agrT=setTimeout(agruparAvisos,0);}
 
+// ═══════════ STRIDE 3.0 — navegación, iconos y goniómetro ═══════════
+Object.assign(ICO,{
+  diana:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  ayuda:'<circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4M12 17.2h.01"/>',
+  luna:'<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/>',
+  ok:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  aviso:'<path d="M12 3.5 2.5 20h19L12 3.5ZM12 10v4.5M12 17.3h.01"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  chispa:'<path d="M12 3l1.9 5.6a2 2 0 0 0 1.3 1.3L21 12l-5.8 2.1a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.6a2 2 0 0 0-1.3-1.3L3 12l5.8-2.1a2 2 0 0 0 1.3-1.3Z"/>',
+  pesa:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',
+  bici:'<circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 9h6l3.5 8M12 17 9 9M12 17l4-6M15 9l-1-3h2.5"/>',
+  balon:'<circle cx="12" cy="12" r="9.5"/><path d="m12 7.5 4.3 3.1-1.6 5h-5.4l-1.6-5L12 7.5ZM12 7.5v-5M16.3 10.6l4.8-1.5M14.7 15.6l3 4M9.3 15.6l-3 4M7.7 10.6 2.9 9.1"/>',
+  guardar:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+  reloj:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  barras:'<path d="M5 20v-7M12 20V4M19 20v-11"/>',
+  hoja:'<path d="M5 19C4 10 9 4 20 4c0 11-6 16-15 15ZM5 19l8-8"/>',
+  copa:'<path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4c0 3 1 4.500 3.500 4.500M17 6h3c0 3-1 4.500-3.500 4.500M12 14v4M8.500 20h7"/>',
+  idea:'<path d="M9 18h6M10 21h4M8.500 15A6 6 0 1 1 15.500 15c-.6.500-.5 1-.5 1.500H9c0-.5 0-1-.5-1.500Z"/>',
+  cal:'<rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/>',
+  fuego:'<path d="M12 3c1 4 5.500 5.500 5.500 11a5.500 5.500 0 0 1-11 0c0-2.500 1.500-4 2.500-5 .5 2 1.500 2.500 2 2.500.5-3-.5-5 1-8.500Z"/>',
+  dado:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01"/>',
+  pausa:'<path d="M9 5v14M15 5v14"/>',
+  girar:'<path d="M20 11a8 8 0 0 0-14.500-4L3 9.500M3 4.500v5h5M4 13a8 8 0 0 0 14.500 4l2.500-2.500M21 19.500v-5h-5"/>',
+  pulgar:'<path d="M7 11v9H4v-9h3ZM7 11l4-8a2.500 2.500 0 0 1 2.500 3L13 9h5.500a2 2 0 0 1 2 2.400l-1.300 7a2 2 0 0 1-2 1.600H7"/>',
+  pulgarno:'<path d="M17 13V4h3v9h-3ZM17 13l-4 8a2.500 2.500 0 0 1-2.500-3l.5-3H5.500a2 2 0 0 1-2-2.400l1.300-7a2 2 0 0 1 2-1.600H17"/>',
+  salto:'<path d="M3 20h4M17 20h4M5 16C7 5 17 5 19 16M19 16l-3.500-1.500M19 16l1.500-3.500"/>',
+  nube:'<path d="M7 18.500a4.500 4.500 0 1 1 .8-8.900 5.500 5.500 0 0 1 10.500 1.600A3.700 3.700 0 0 1 17.500 18.500H7Z"/>',
+  lluvia:'<path d="M7 14.500a4 4 0 1 1 .8-7.900A5.500 5.500 0 0 1 18.300 8a3.300 3.300 0 0 1-.8 6.500H7ZM8 18l-1 3M12.500 18l-1 3M17 18l-1 3"/>',
+  viento:'<path d="M3 9h11a2.700 2.700 0 1 0-2.500-3.700M3 13h15.500a2.500 2.500 0 1 1-2.300 3.500M3 17h8.500a2 2 0 1 1-1.800 2.900"/>',
+  gota:'<path d="M12 3s6.500 6.500 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 9.500 12 3 12 3Z"/>',
+  termo:'<path d="M14 14.500V5a2.500 2.500 0 0 0-5 0v9.500a4.500 4.500 0 1 0 5 0Z"/>',
+  doc:'<path d="M6 3h8l4.500 4.500V21H6V3ZM14 3v5h4.500M9 13h6M9 16.500h6"/>',
+  lupa:'<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>',
+  carpeta:'<path d="M3 6.500h6l2 2.500h10v10.500H3v-13Z"/>',
+  regla:'<path d="M4 20V4l16 16H4ZM8.500 15.500v-3l3 3h-3Z"/>',
+  candado:'<rect x="5" y="11" width="14" height="9.500" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  play:'<path d="M7 4.500v15l12-7.500-12-7.500Z"/>',
+  baja:'<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
+  cruz:'<path d="M9 3.500h6V9h5.500v6H15v5.500H9V15H3.500V9H9V3.500Z"/>',
+  enviar:'<path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/>'
+});
+Object.keys(ICO).forEach(function(k){ICO[k]=ICO[k].replace(/(\.\d)00/g,'$1');});
+
+// Un solo juego de iconos: los emojis de la interfaz se dibujan con la misma línea
+var EMO={'✅':'ok.si','✓':'ok','⚠':'aviso.ojo','❌':'x.no','✕':'x','🚫':'x.no','🧠':'chispa','🔮':'chispa','💪':'pesa','🏋':'pesa','🤼':'balon','👊':'pesa','⚡':'zap','🏃':'carrera','🚶':'pies','🚴':'bici','⚽':'balon','🦵':'hueso','🩹':'cruz','🏥':'cruz','🤕':'cruz','🤒':'termo','💾':'guardar','⏳':'reloj','⏱':'reloj','📊':'barras','📈':'tendencia','📉':'baja','💬':'chat','🧬':'adn','📋':'lista','🧘':'hoja','🌿':'hoja','🍃':'hoja','🌳':'hoja','🏖':'sol','🏆':'copa','☀':'sol','⛅':'nube','☁':'nube','🌧':'lluvia','⛈':'lluvia','💨':'viento','🌬':'viento','💧':'gota','🌡':'termo','💡':'idea','🤔':'idea','🤷':'ayuda','❓':'ayuda','📅':'cal','🗓':'cal','🔥':'fuego','🎲':'dado','🎯':'diana','⏸':'pausa','🔄':'girar','👍':'pulgar','👎':'pulgarno','🦘':'salto','🪜':'barras','⚖':'balanza','🔬':'probeta','🩺':'esteto','📄':'doc','🔎':'lupa','😴':'luna','🌙':'luna','📐':'regla','🧮':'barras','📁':'carpeta','📂':'carpeta','💓':'pulso','🔒':'candado','💼':'marcador','▶':'play'};
+var EMO_PTO={'🔴':'--rojo','🟠':'--naranja','🟡':'--amarillo','🟢':'--verde','🔵':'--azul'};
+var EMO_RE=new RegExp('('+Object.keys(EMO).concat(Object.keys(EMO_PTO)).join('|')+')\\uFE0F?','gu');
+var EMO_NO='script,style,textarea,select,svg,canvas,.chat-burbuja,.pdf-modal,.nota-usuario';
+function iconizar(raiz){
+  if(raiz.nodeType===3){iconizarTxt(raiz);return;}
+  if(raiz.nodeType!==1||raiz.closest(EMO_NO))return;
+  var w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT),l=[],n;while((n=w.nextNode()))l.push(n);
+  l.forEach(iconizarTxt);
+}
+function iconizarTxt(n){
+  var t=n.nodeValue,p=n.parentElement;EMO_RE.lastIndex=0;
+  if(!p||!EMO_RE.test(t)||p.closest(EMO_NO))return;
+  var f=document.createDocumentFragment(),i=0;
+  t.replace(EMO_RE,function(m,e,pos){
+    if(pos>i)f.appendChild(document.createTextNode(t.slice(i,pos)));
+    var s=document.createElement('span');s.setAttribute('aria-hidden','true');
+    if(EMO_PTO[e])s.innerHTML='<i class="pto" style="background:var('+EMO_PTO[e]+')"></i>';
+    else{var d=EMO[e].split('.');s.innerHTML=svgIco(d[0],'ico'+(d[1]?' '+d[1]:''));}
+    f.appendChild(s.firstChild);i=pos+m.length;return m;
+  });
+  if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));
+  p.replaceChild(f,n);
+}
+
+// Goniómetro: 41 marcas en un arco de 250°
+function gonio(v,cls){
+  var L='',N=41,on=Math.round(Math.max(0,Math.min(100,v))/100*(N-1));
+  for(var i=0;i<N;i++){
+    var a=(145+i*250/(N-1))*Math.PI/180,may=i%10===0,r1=may?43:47,c=Math.cos(a),s=Math.sin(a);
+    L+='<line x1="'+(60+r1*c).toFixed(1)+'" y1="'+(60+r1*s).toFixed(1)+'" x2="'+(60+56*c).toFixed(1)+'" y2="'+(60+56*s).toFixed(1)+'"'+(i<=on?' class="on"':'')+'/>';
+  }
+  return '<div class="gonio '+cls+'" role="img" aria-label="Índice de preparación '+v+' de 100"><svg viewBox="0 0 120 102">'+L+'</svg><b>'+v+'</b></div>';
+}
+function heroHoy(ipd){
+  var cls=ipd.ipd>=75?'ok':ipd.ipd>=40?'warn':'alert';
+  var t=ipd.ipd>=90?['Día óptimo','Buen momento para una carga alta.']:ipd.ipd>=75?['Listo para entrenar','Entrena con normalidad.']:ipd.ipd>=60?['Con precaución','Baja la intensidad de hoy.']:ipd.ipd>=40?['Solo suave','Movilidad, técnica o bici ligera.']:['Mejor descansa','Descanso activo recomendado.'];
+  var h='<div class="hoy-hero"><div class="hoy-top">'+gonio(ipd.ipd,cls)+'<div><div class="hoy-estado">'+t[0]+'</div><div class="hoy-sub">'+t[1]+'</div></div></div><div class="hoy-comp">';
+  ipd.componentes.forEach(function(c){if(c.pct===null)return;
+    var col=c.cls==='ok'?'--verde':c.cls==='warn'?'--amarillo':c.cls==='alert'?'--rojo':'--txt2';
+    h+='<div><div class="t"><i style="width:'+c.pct+'%;background:var('+col+')"></i></div><span>'+c.lbl.replace('Sueño/HRV','Sueño')+'</span></div>';});
+  return h+'</div></div>';
+}
+
+// Navegación: 8 pestañas agrupadas en 5 destinos
+var GRUPOS={hoy:{t:'Hoy',tabs:['entrenar']},rodilla:{t:'Rodilla',tabs:['rodilla','test'],n:['Registro','Tests']},progreso:{t:'Progreso',tabs:['evolucion','clinico','historial'],n:['Evolución','Clínico','Historial']},chat:{t:'Fisio',tabs:['chat']},datos:{t:'Datos',tabs:['datos']}};
+var ultTab={};
+function irGrupo(g){showTab(ultTab[g]||GRUPOS[g].tabs[0]);}
+function pintarNav(tab){
+  var g=Object.keys(GRUPOS).filter(function(k){return GRUPOS[k].tabs.indexOf(tab)>=0;})[0];if(!g)return;
+  ultTab[g]=tab;var G=GRUPOS[g];
+  document.querySelectorAll('.nav-tab').forEach(function(b){var on=b.dataset.g===g;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  document.getElementById('tituloPantalla').textContent=G.t;
+  var s=document.getElementById('subnav');s.classList.toggle('ver',G.tabs.length>1);
+  s.innerHTML=G.tabs.length>1?G.tabs.map(function(t,i){return '<button type="button" class="'+(t===tab?'on':'')+'" onclick="showTab(\''+t+'\')">'+G.n[i]+'</button>';}).join(''):'';
+}
+function pintarTema(t){if(window.Chart){Chart.defaults.color=cssVar('--txt2','#9BA2A6');Chart.defaults.borderColor=cssVar('--linea','#272B2F');}var b=document.getElementById('themeBtn');if(b)b.innerHTML=svgIco(t==='dark'?'sol':'luna');}
+function initDiseno3(){
+  iconizar(document.body);
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.isConnected)iconizar(n);});});}).observe(document.body,{childList:true,subtree:true});
+  // Generar la sesión va justo después del estado del día; la rutina sale debajo
+  var card=document.getElementById('sesionCard'),pre=document.getElementById('prevencionBloque');
+  if(card&&pre){pre.parentNode.insertBefore(card,pre);['loadingDiv','errorBox','resultadoDiv'].forEach(function(id){var n=document.getElementById(id);if(n)pre.parentNode.insertBefore(n,pre);});}
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  pintarNav('entrenar');
+}
+
 function initDiseno(){
   // Iconos de la barra
-  var ic=['zap','chat','lista','tendencia','pulso','hueso','esteto','datos'];
-  document.querySelectorAll('.nav-tab .nav-tab-ico').forEach(function(el,i){el.innerHTML=svgIco(ic[i]);});
+  document.querySelectorAll('.nav-tab').forEach(function(b){b.querySelector('.nav-tab-ico').innerHTML=svgIco(b.dataset.ico);});
   // Logo con el icono de la app
   var lg=document.querySelector('.logo-campo');
   if(lg&&!lg.querySelector('img')){var sv=lg.querySelector('svg');var im=new Image();im.alt='';im.src='icon-192.png';im.onload=function(){if(sv)sv.style.display='none';lg.insertBefore(im,lg.firstChild);};}
   // Gráficas a juego
-  if(window.Chart){var cs=getComputedStyle(document.documentElement);Chart.defaults.font.family="Inter,system-ui,sans-serif";Chart.defaults.color=cs.getPropertyValue('--txt2').trim()||'#8E949D';Chart.defaults.borderColor=cs.getPropertyValue('--linea').trim()||'#25292F';}
+  if(window.Chart){var cs=getComputedStyle(document.documentElement);Chart.defaults.font.family="Archivo,system-ui,sans-serif";Chart.defaults.color=cs.getPropertyValue('--txt2').trim()||'#8E949D';Chart.defaults.borderColor=cs.getPropertyValue('--linea').trim()||'#25292F';}
   ordenarEntrenar();
   plegarSecciones(document.getElementById('tab-clinico'),CONF_CLINICO);
   ['renderDashboard','comprobarAvisoBackup','calcularAlertaPredictiva'].forEach(function(fn){
@@ -4407,7 +4735,8 @@ window.addEventListener('DOMContentLoaded',function(){
   try{initDiseno2();}catch(e){console.warn('initDiseno2',e);}
   var t=localStorage.getItem('lca_tema')||'dark';
   document.documentElement.setAttribute('data-theme',t);
-  var tb=document.getElementById('themeBtn');if(tb)tb.textContent=t==='dark'?'☀️':'🌙';
+  pintarTema(t);
+  try{initDiseno3();}catch(e){console.warn('initDiseno3',e);}
   var st=localStorage.getItem('strava_tokens');
   if(st){var tok=JSON.parse(st);STRAVA.accessToken=tok.accessToken;STRAVA.refreshToken=tok.refreshToken;STRAVA.tokenExpiry=tok.tokenExpiry;}
   actualizarUIStrava();
@@ -4432,7 +4761,7 @@ window.addEventListener('DOMContentLoaded',function(){
   if(planGuardado){try{var pg=JSON.parse(planGuardado);renderPlanSemanal(pg.plan);}catch(e){}}
   // Restaurar última rutina generada
   var rutinaGuardada=localStorage.getItem('lca_rutina_actual');
-  if(rutinaGuardada){try{var rg=JSON.parse(rutinaGuardada);rutinaActual=rg.rutina;renderRutina(rg.rutina,rg.tiempo);document.getElementById('formSection').style.display='none';}catch(e){}}
+  if(rutinaGuardada){try{var rg=JSON.parse(rutinaGuardada);rutinaActual=rg.rutina;renderRutina(rg.rutina,rg.tiempo);window.scrollTo(0,0);}catch(e){}}
   // Badge chat
   setTimeout(checkChatBadge,500);
   // Generar resumen clínico semanal al arrancar
@@ -4491,13 +4820,12 @@ function toggleTheme(){
   var nuevo=actual==='dark'?'light':'dark';
   document.documentElement.setAttribute('data-theme',nuevo);
   localStorage.setItem('lca_tema',nuevo);
-  var btn=document.getElementById('themeBtn');
-  if(btn)btn.textContent=nuevo==='dark'?'☀️':'🌙';
+  pintarTema(nuevo);
 }
 
 function showTab(tab){
-  var tabs=['entrenar','chat','historial','evolucion','clinico','rodilla','test','datos'];
-  document.querySelectorAll('.nav-tab').forEach(function(t,i){t.classList.toggle('active',tabs[i]===tab);});
+  pintarNav(tab);
+  window.scrollTo(0,0);
   document.querySelectorAll('.seccion').forEach(function(s){s.classList.remove('activa');});
   document.getElementById('tab-'+tab).classList.add('activa');
   if(tab==='chat')initChat();
@@ -4531,6 +4859,7 @@ function renderHitos(){
     html+='<div class="hito '+cls+'"><div class="hito-punto"></div><div class="hito-semana">S'+h.s+'</div><div class="hito-texto">'+h.t+'</div></div>';
   });
   document.getElementById('hitosLista').innerHTML=html;
+  setTimeout(function(){var l=document.getElementById('hitosLista'),sc=l&&l.parentNode,a=l&&(l.querySelector('.actual')||Array.prototype.slice.call(l.querySelectorAll('.superado')).pop());if(sc&&a)sc.scrollLeft=a.offsetLeft-sc.clientWidth/2+42;},60);
 }
 
 function calcularSemaforo(){
@@ -4540,7 +4869,7 @@ function calcularSemaforo(){
   document.getElementById('semaforoBloque').style.display='block';
   // Misma fuente que el resto de la app: ACWR calculado con cargaSesion() (EPOC o minutos)
   var c=calcACWR(h),acwr=c.acwr;
-  var base=n+' sesion(es) · '+mins+' min'+(acwr!==null?' · ACWR '+acwr:'')+'. ';
+  var base=n+(n===1?' sesión · ':' sesiones · ')+mins+' min'+(acwr!==null?' · ACWR '+acwr:'')+'. ';
   var estado,msg;
   if(n===0){estado='verde';msg='Sin actividad esta semana. Buen momento para entrenar!';}
   else if(acwr===null||!c.fiable){estado='amarilla';msg=base+'Historial en construcción, progresa con prudencia.';}
@@ -5086,8 +5415,8 @@ function renderRutina(rutina,tiempo){
     html+='</div></div>';
   }
   div.innerHTML=html;div.classList.add('visible');
-  div.scrollIntoView({behavior:'smooth',block:'start'});
   document.getElementById('formSection').style.display='none';
+  div.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function nuevaRutina(){document.getElementById('formSection').style.display='block';document.getElementById('resultadoDiv').classList.remove('visible');document.getElementById('resultadoDiv').innerHTML='';rutinaActual=null;localStorage.removeItem('lca_rutina_actual');window.scrollTo({top:0,behavior:'smooth'});}
 
@@ -5391,7 +5720,7 @@ function showImportPreview(){
   html+=statBox(d.tempC!=null?d.tempC+'C':'?','Temp');
   html+='</div>';
   if(d.source==='suunto'&&(d.epoc||d.pte||d.vo2max)){
-    html+='<div class="section-label" style="margin-top:9px">Fisiologia</div><div class="stats-grid">';
+    html+='<div class="section-label" style="margin-top:9px">Fisiología</div><div class="stats-grid">';
     if(d.epoc)html+=statBox(d.epoc,'EPOC');if(d.pte)html+=statBox(d.pte,'PTE');if(d.vo2max)html+=statBox(d.vo2max,'VO2 max');if(d.carbs)html+=statBox(d.carbs+'g','Hidratos');if(d.fat)html+=statBox(d.fat+'g','Grasa');if(d.potencia)html+=statBox(d.potencia+'W','Potencia');
     html+='</div>';
   }
@@ -5411,7 +5740,7 @@ function showImportPreview(){
     html+='</div>';
   }
   if(d.source==='suunto'&&(d.gct||d.cadencia||d.vo)){
-    html+='<div class="section-label" style="margin-top:9px">Tecnica</div><div class="stats-grid">';
+    html+='<div class="section-label" style="margin-top:9px">Técnica</div><div class="stats-grid">';
     if(d.cadencia)html+=statBox(d.cadencia,'Cadencia');if(d.gct)html+=statBox(d.gct+'ms','GCT');if(d.stride)html+=statBox(d.stride+'cm','Zancada');if(d.balIzq)html+=statBox(d.balIzq+'%','Balance izq');
     html+='</div>';
   }
@@ -5537,12 +5866,12 @@ function renderHistorial(){
     html+='</div></div>';
     html+='<div class="entreno-card-body" id="card-body-'+e.id+'">';
     html+='<div class="stats-grid">';
-    html+=statBox(mins>0?mins+' min':'?','Duracion');html+=statBox(km||'?','Distancia');html+=statBox(e.hrAvg||'?','FC media');html+=statBox(e.hrMax||'?','FC max');html+=statBox(e.calories||'?','Kcal');html+=statBox((e.stars?'★'.repeat(e.stars):'')+'☆'.repeat(5-(e.stars||0)),'Sensacion');
+    html+=statBox(mins>0?mins+' min':'?','Duración');html+=statBox(km||'?','Distancia');html+=statBox(e.hrAvg||'?','FC media');html+=statBox(e.hrMax||'?','FC máx.');html+=statBox(e.calories||'?','Kcal');html+=statBox((e.stars?'★'.repeat(e.stars):'')+'☆'.repeat(5-(e.stars||0)),'Sensación');
     html+='</div>';
-    if(e.epoc||e.pte){html+='<div class="section-label" style="margin-top:7px">Fisiologia</div><div class="stats-grid">';if(e.epoc)html+=statBox(e.epoc,e.cargaEstimada?'EPOC (estimado)':'EPOC');if(e.pte)html+=statBox(e.pte,'PTE');if(e.vo2max)html+=statBox(e.vo2max,'VO2');if(e.potencia)html+=statBox(e.potencia+'W','Potencia');html+='</div>';if(e.cargaEstimada)html+='<div style="font-size:0.72rem;color:var(--txt2);margin-top:3px">📐 Carga estimada por RPE ('+e.rpeImport+'/10), no medida por el reloj.</div>';}
+    if(e.epoc||e.pte){html+='<div class="section-label" style="margin-top:7px">Fisiología</div><div class="stats-grid">';if(e.epoc)html+=statBox(e.epoc,e.cargaEstimada?'EPOC (estimado)':'EPOC');if(e.pte)html+=statBox(e.pte,'PTE');if(e.vo2max)html+=statBox(e.vo2max,'VO2');if(e.potencia)html+=statBox(e.potencia+'W','Potencia');html+='</div>';if(e.cargaEstimada)html+='<div style="font-size:0.72rem;color:var(--txt2);margin-top:3px">📐 Carga estimada por RPE ('+e.rpeImport+'/10), no medida por el reloj.</div>';}
     if(ti.b==='tipo-running'&&TIPOS_INTERMITENTES.indexOf(e.tipo)<0){html+='<div class="section-label" style="margin-top:7px">Formato</div>'+htmlSelectorFormato(e.formato==='series'?'series':'continua','(function(v){cambiarFormatoSesion('+e.id+',v)})');}
     if((e.gct||e.cadencia)&&esIntermitente(e))html+='<div style="font-size:0.72rem;color:var(--txt2);margin-top:5px">⚡ Sesión intermitente: cadencia, GCT y oscilación no cuentan para tus medias ni avisos.</div>';
-    if(e.gct||e.cadencia){html+='<div class="section-label" style="margin-top:7px">Tecnica</div><div class="stats-grid">';if(e.cadencia)html+=statBox(e.cadencia,'Cadencia');if(e.gct)html+=statBox(e.gct+'ms','GCT');if(e.stride)html+=statBox(e.stride+'cm','Zancada');html+='</div>';}
+    if(e.gct||e.cadencia){html+='<div class="section-label" style="margin-top:7px">Técnica</div><div class="stats-grid">';if(e.cadencia)html+=statBox(e.cadencia,'Cadencia');if(e.gct)html+=statBox(e.gct+'ms','GCT');if(e.stride)html+=statBox(e.stride+'cm','Zancada');html+='</div>';}
     if(e.balIzq>0){html+='<div class="section-label" style="margin-top:7px">Balance</div><div class="balance-bar"><div class="balance-izq" style="width:'+e.balIzq+'%">'+e.balIzq+'%</div><div class="balance-der">'+(e.balDer||Math.round((100-e.balIzq)*10)/10)+'%</div></div>';if(Math.abs(e.balIzq-50)>5)html+='<div class="balance-alerta">Asimetria '+Math.abs(e.balIzq-50).toFixed(1)+'% - consulta al fisio</div>';}
     if(e.samples&&e.samples.filter(function(s){return s.hr&&s.hr>0;}).length>3)html+='<div class="chart-label" style="margin-top:8px">FC</div><div class="chart-wrap"><canvas id="chart-hr-'+e.id+'"></canvas></div>';
     if(e.samples&&e.samples.filter(function(s){return s.pace&&s.pace>0&&s.pace<30;}).length>3)html+='<div class="chart-label">Ritmo</div><div class="chart-wrap"><canvas id="chart-pace-'+e.id+'"></canvas></div>';
@@ -5559,7 +5888,7 @@ function renderHistorial(){
         html+='</div></div>';
       }
     }
-    html+='<div style="display:flex;gap:5px;margin-top:8px;flex-wrap:wrap"><button class="analisis-btn" onclick="analizarEntrenamiento('+e.id+')">Analisis IA</button><button class="delete-btn" onclick="eliminarEntrenamiento('+e.id+')">Eliminar</button></div>';
+    html+='<div style="display:flex;gap:5px;margin-top:8px;flex-wrap:wrap"><button class="analisis-btn" onclick="analizarEntrenamiento('+e.id+')">Análisis IA</button><button class="delete-btn" onclick="eliminarEntrenamiento('+e.id+')">Eliminar</button></div>';
     html+='<div class="analisis-resultado" id="analisis-'+e.id+'" style="display:none"></div>';
     html+='</div></div>';
   });
@@ -5587,8 +5916,8 @@ function toggleCard(id){
 function drawCharts(e){
   var hrS=e.samples.filter(function(s){return s.hr&&s.hr>0;});
   var paceS=e.samples.filter(function(s){return s.pace&&s.pace>0&&s.pace<30;});
-  if(hrS.length>3){var c=document.getElementById('chart-hr-'+e.id);if(!c)return;if(chartInstances['hr'+e.id])chartInstances['hr'+e.id].destroy();chartInstances['hr'+e.id]=new Chart(c,{type:'line',data:{labels:hrS.map(function(_,i){return i;}),datasets:[{data:hrS.map(function(s){return s.hr;}),borderColor:'#FF6B6B',backgroundColor:'rgba(255,107,107,0.1)',borderWidth:1.5,pointRadius:0,tension:0.3,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:false},y:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}}}}});}
-  if(paceS.length>3){var cp=document.getElementById('chart-pace-'+e.id);if(!cp)return;if(chartInstances['pace'+e.id])chartInstances['pace'+e.id].destroy();chartInstances['pace'+e.id]=new Chart(cp,{type:'line',data:{labels:paceS.map(function(_,i){return i;}),datasets:[{data:paceS.map(function(s){return s.pace;}),borderColor:'#3B9EFF',backgroundColor:'rgba(59,158,255,0.1)',borderWidth:1.5,pointRadius:0,tension:0.3,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:false},y:{reverse:true,ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}}}}});}
+  if(hrS.length>3){var c=document.getElementById('chart-hr-'+e.id);if(!c)return;if(chartInstances['hr'+e.id])chartInstances['hr'+e.id].destroy();chartInstances['hr'+e.id]=new Chart(c,{type:'line',data:{labels:hrS.map(function(_,i){return i;}),datasets:[{data:hrS.map(function(s){return s.hr;}),borderColor:'#FF6B6B',backgroundColor:'rgba(255,107,107,0.1)',borderWidth:1.5,pointRadius:0,tension:0.3,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:false},y:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}}}}});}
+  if(paceS.length>3){var cp=document.getElementById('chart-pace-'+e.id);if(!cp)return;if(chartInstances['pace'+e.id])chartInstances['pace'+e.id].destroy();chartInstances['pace'+e.id]=new Chart(cp,{type:'line',data:{labels:paceS.map(function(_,i){return i;}),datasets:[{data:paceS.map(function(s){return s.pace;}),borderColor:'#3B9EFF',backgroundColor:'rgba(59,158,255,0.1)',borderWidth:1.5,pointRadius:0,tension:0.3,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:false},y:{reverse:true,ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}}}}});}
 }
 function eliminarEntrenamiento(id){if(!confirm('Eliminar?'))return;var h=JSON.parse(localStorage.getItem('lca_historial')||'[]');h=h.filter(function(e){return e.id!==id;});localStorage.setItem('lca_historial',JSON.stringify(h));calcularSemaforo();renderHistorial();}
 
@@ -5726,8 +6055,8 @@ function renderComparador(){
   ];
 
   var html='<div style="display:flex;justify-content:flex-end;gap:14px;font-size:0.72rem;color:var(--txt2);margin-bottom:4px;padding:0 4px">'
-    +'<span style="min-width:52px;text-align:right">'+(comparadorPeriodo===0?'Inicio':'Hace '+comparadorPeriodo+'sem')+'</span>'
-    +'<span style="min-width:60px;text-align:right">Ahora</span></div>';
+    +'<span style="min-width:66px;text-align:right">'+(comparadorPeriodo===0?'Inicio':'Hace '+comparadorPeriodo+'sem')+'</span>'
+    +'<span style="min-width:84px;text-align:right">Ahora</span></div>';
 
   metricas.forEach(function(m){
     var vAntes=mAntes[m.k],vAhora=mAhora[m.k];
@@ -5739,8 +6068,8 @@ function renderComparador(){
     }
     html+='<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 4px;border-bottom:1px solid var(--linea);font-size:0.8rem">'
       +'<span style="color:var(--txt);flex:1">'+m.lbl+'</span>'
-      +'<span style="color:var(--txt2);min-width:52px;text-align:right">'+m.fmt(vAntes)+'</span>'
-      +'<span style="color:'+color+';font-weight:700;min-width:60px;text-align:right">'+m.fmt(vAhora)+' '+flecha+'</span>'
+      +'<span style="color:var(--txt2);min-width:66px;text-align:right">'+m.fmt(vAntes)+'</span>'
+      +'<span style="color:'+color+';font-weight:700;min-width:84px;text-align:right">'+m.fmt(vAhora)+' '+flecha+'</span>'
       +'</div>';
     if(m.k==='tssTotal'&&(mAntes.tssRunningEstimadoIncluido||mAhora.tssRunningEstimadoIncluido)){
       html+='<div style="font-size:0.72rem;color:var(--txt2);padding:0 4px 7px;border-bottom:1px solid var(--linea)">📐 Incluye TSS de running estimado a partir de tu EPOC calibrado (ciclismo: '+(mAhora.tssCiclismo||0)+' real + running: ~'+(mAhora.tssRunning||0)+' estimado)</div>';
@@ -5789,7 +6118,7 @@ function renderEvolucion(){
   else{vals=keys.map(function(k){return semanas[k].sesiones;});ylabel='Ses';}
   var canvas=document.getElementById('evolChart');
   if(evolChartInst)evolChartInst.destroy();
-  evolChartInst=new Chart(canvas,{type:'bar',data:{labels:labels,datasets:[{data:vals,backgroundColor:'rgba(0,196,106,0.7)',borderColor:'#00C46A',borderWidth:1,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}},y:{title:{display:true,text:ylabel,color:'#888',font:{size:9}},ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}}}}});
+  evolChartInst=new Chart(canvas,{type:'bar',data:{labels:labels,datasets:[{data:vals,backgroundColor:'rgba(0,196,106,0.7)',borderColor:'#00C46A',borderWidth:1,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},y:{title:{display:true,text:ylabel,color:'#888',font:{size:9}},ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}}}}});
   var totalMins=h.reduce(function(s,e){return s+Math.round(e.duration/60);},0);
   var totalKm=Math.round(h.reduce(function(s,e){return s+e.distance/1000;},0)*10)/10;
   var fcVals=h.filter(function(e){return e.hrAvg;}).map(function(e){return e.hrAvg;});
@@ -5810,7 +6139,7 @@ function renderDolorChart(){
   var canvas=document.getElementById('dolorChart');
   if(!notas.length){if(canvas&&canvas.parentElement)canvas.parentElement.innerHTML='<div style="font-size:0.8rem;color:var(--txt2);padding:8px 0">Sin registros de dolor aun.</div>';return;}
   if(dolorChartInst)dolorChartInst.destroy();
-  dolorChartInst=new Chart(canvas,{type:'bar',data:{labels:notas.map(function(n){return new Date(n.fecha).toLocaleDateString('es-ES',{day:'numeric',month:'short'});}),datasets:[{data:notas.map(function(n){return n.dolor;}),backgroundColor:notas.map(function(n){return n.dolor<=2?'rgba(0,196,106,0.8)':n.dolor<=5?'rgba(255,214,0,0.8)':'rgba(255,68,68,0.8)';}),borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}},y:{min:0,max:10,ticks:{color:'#888',font:{size:9},stepSize:2},grid:{color:'#222'}}}}});
+  dolorChartInst=new Chart(canvas,{type:'bar',data:{labels:notas.map(function(n){return new Date(n.fecha).toLocaleDateString('es-ES',{day:'numeric',month:'short'});}),datasets:[{data:notas.map(function(n){return n.dolor;}),backgroundColor:notas.map(function(n){return n.dolor<=2?'rgba(0,196,106,0.8)':n.dolor<=5?'rgba(255,214,0,0.8)':'rgba(255,68,68,0.8)';}),borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},y:{min:0,max:10,ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9},stepSize:2},grid:{color:cssVar('--linea','#272B2F')}}}}});
 }
 
 // ── Distribución de carga por tipo de sesión (% semanal, mismo criterio que ACWR: EPOC o minutos) ──
@@ -5844,7 +6173,7 @@ function renderCargaTipoChart(){
     };
   }).filter(function(ds){return ds.data.some(function(v){return v>0;});});
   if(cargaTipoChartInst)cargaTipoChartInst.destroy();
-  cargaTipoChartInst=new Chart(canvas,{type:'bar',data:{labels:labels,datasets:datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{color:'#888',font:{size:9},boxWidth:10,padding:8}}},scales:{x:{stacked:true,ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}},y:{stacked:true,min:0,max:100,ticks:{color:'#888',font:{size:9},stepSize:25,callback:function(v){return v+'%';}},grid:{color:'#222'}}}}});
+  cargaTipoChartInst=new Chart(canvas,{type:'bar',data:{labels:labels,datasets:datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{color:'#888',font:{size:9},boxWidth:10,padding:8}}},scales:{x:{stacked:true,ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},y:{stacked:true,min:0,max:100,ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9},stepSize:25,callback:function(v){return v+'%';}},grid:{color:cssVar('--linea','#272B2F')}}}}});
 }
 
 function setDolor(v){dolorValue=v;var cls=v<=2?'sel-verde':v<=5?'sel-amarillo':'sel-rojo';document.querySelectorAll('.dolor-btn').forEach(function(b){b.className='dolor-btn'+(parseInt(b.dataset.v)===v?' '+cls:'');});}
@@ -5898,15 +6227,18 @@ function renderReadinessBloque(){
   if(deHoy){
     form.style.display='none';resumen.style.display='block';
     var estresTxt=['','muy bajo','bajo','medio','alto','muy alto'][deHoy.estres]||'';
-    resumen.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
-      +'<div style="font-size:0.8rem;color:var(--txt)">😴 '+deHoy.horasSueno+'h (calidad '+(deHoy.calidadSueno||'—')+'/5) · Estrés '+deHoy.estres+'/5 ('+estresTxt+')'+(deHoy.hrv?' · HRV '+deHoy.hrv+'ms':'')+'</div>'
-      +'<button style="background:none;border:none;color:var(--verde);font-size:0.8rem;cursor:pointer;white-space:nowrap" onclick="editarReadiness()">Editar</button>'
-      +'</div>';
+    var bl=document.getElementById('readinessBloque');if(bl)bl.classList.add('hecho');
+    resumen.innerHTML='<div class="sue-top"><h3>Cómo dormiste</h3><button onclick="editarReadiness()">Editar</button></div><div class="sue-g">'
+      +'<div><b>'+deHoy.horasSueno+' <span>h</span></b><small>Sueño</small></div>'
+      +'<div><b>'+(deHoy.calidadSueno||'—')+'<span>/5</span></b><small>Calidad</small></div>'
+      +'<div><b>'+deHoy.estres+'<span>/5</span></b><small>Estrés'+(estresTxt?' '+estresTxt:'')+'</small></div>'
+      +(deHoy.hrv?'<div><b>'+deHoy.hrv+' <span>ms</span></b><small>VFC</small></div>':'')+'</div>';
   } else {
+    var bl2=document.getElementById('readinessBloque');if(bl2)bl2.classList.remove('hecho');
     form.style.display='block';resumen.style.display='none';
   }
 }
-function editarReadiness(){document.getElementById('readinessForm').style.display='block';document.getElementById('readinessResumen').style.display='none';}
+function editarReadiness(){document.getElementById('readinessBloque').classList.remove('hecho');document.getElementById('readinessForm').style.display='block';document.getElementById('readinessResumen').style.display='none';}
 function setInflamacion(v){inflamacionValue=v;document.querySelectorAll('.inflamacion-btn').forEach(function(b){b.classList.toggle('active',b.dataset.v===v);});}
 function toggleCuando(el){el.classList.toggle('sel');}
 function getCuandoSeleccionado(){return Array.from(document.querySelectorAll('.cuando-opt.sel')).map(function(el){return el.dataset.v;});}
@@ -6276,8 +6608,8 @@ function renderAsimetriaTendencia(){
       {label:'Ideal 50%',data:vals.map(function(){return 50;}),borderColor:'rgba(0,196,106,0.4)',borderWidth:1,borderDash:[4,4],pointRadius:0}
     ]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
-      x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}},
-      y:{min:40,max:60,ticks:{color:'#888',font:{size:9},callback:function(v){return v+'%';}},grid:{color:'#222'},title:{display:true,text:'% izq',color:'#888',font:{size:9}}}
+      x:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},
+      y:{min:40,max:60,ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9},callback:function(v){return v+'%';}},grid:{color:cssVar('--linea','#272B2F')},title:{display:true,text:'% izq',color:'#888',font:{size:9}}}
     }}
   });
 
@@ -6373,7 +6705,7 @@ function renderDinamicaCarrera(){
       if(gctChartInst)gctChartInst.destroy();
       gctChartInst=new Chart(ctx,{type:'line',data:{labels:conGct.map(function(e){return new Date(e.date).toLocaleDateString('es-ES',{day:'numeric',month:'short'});}),
         datasets:[{label:'GCT',data:conGct.map(function(e){return e.gct;}),borderColor:'#FC4C02',backgroundColor:'rgba(252,76,2,0.1)',borderWidth:2,pointRadius:3,tension:0.3,fill:true}]},
-        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}},y:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}}}}});
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},y:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}}}}});
     },80);
   }
   if(conVo.length>1){
@@ -6383,7 +6715,7 @@ function renderDinamicaCarrera(){
       if(voChartInst)voChartInst.destroy();
       voChartInst=new Chart(ctx,{type:'line',data:{labels:conVo.map(function(e){return new Date(e.date).toLocaleDateString('es-ES',{day:'numeric',month:'short'});}),
         datasets:[{label:'Oscilación vertical',data:conVo.map(function(e){return e.vo;}),borderColor:'#3B9EFF',backgroundColor:'rgba(59,158,255,0.1)',borderWidth:2,pointRadius:3,tension:0.3,fill:true}]},
-        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}},y:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}}}}});
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},y:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}}}}});
     },80);
   }
 }
@@ -6534,8 +6866,8 @@ function renderCurvaProgresion(){
           {label:'Dolor siguiente día',data:pares2.map(function(p){return p.dolor;}),borderColor:'#FF4444',backgroundColor:'transparent',borderWidth:2,pointRadius:3,borderDash:[4,3],tension:0.3,yAxisID:'y1'}
         ]},
         options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{color:'#888',font:{size:9},boxWidth:10}}},
-          scales:{x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}},
-            y:{position:'left',min:0,max:10,ticks:{color:'#FF6B35',font:{size:9}},grid:{color:'#222'}},
+          scales:{x:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},
+            y:{position:'left',min:0,max:10,ticks:{color:'#FF6B35',font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},
             y1:{position:'right',min:0,max:10,ticks:{color:'#FF4444',font:{size:9}},grid:{display:false}}}}});
     },80);
   }
@@ -6549,8 +6881,8 @@ function renderCurvaProgresion(){
           {label:'Dolor siguiente día',data:paresRun.map(function(p){return p.dolorPost;}),borderColor:'#FF4444',backgroundColor:'transparent',borderWidth:2,pointRadius:3,borderDash:[4,3],tension:0.3,yAxisID:'y1'}
         ]},
         options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{color:'#888',font:{size:9},boxWidth:10}}},
-          scales:{x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}},
-            y:{position:'left',ticks:{color:'#3B9EFF',font:{size:9}},grid:{color:'#222'}},
+          scales:{x:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},
+            y:{position:'left',ticks:{color:'#3B9EFF',font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},
             y1:{position:'right',min:0,max:10,ticks:{color:'#FF4444',font:{size:9}},grid:{display:false}}}}});
     },80);
   }
@@ -6564,8 +6896,8 @@ function renderCurvaProgresion(){
           {label:'Dolor siguiente día',data:paresBici.map(function(p){return p.dolorPost;}),borderColor:'#FF4444',backgroundColor:'transparent',borderWidth:2,pointRadius:3,borderDash:[4,3],tension:0.3,yAxisID:'y1'}
         ]},
         options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{color:'#888',font:{size:9},boxWidth:10}}},
-          scales:{x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}},
-            y:{position:'left',ticks:{color:'#00C46A',font:{size:9}},grid:{color:'#222'}},
+          scales:{x:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},
+            y:{position:'left',ticks:{color:'#00C46A',font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},
             y1:{position:'right',min:0,max:10,ticks:{color:'#FF4444',font:{size:9}},grid:{display:false}}}}});
     },80);
   }
@@ -6645,8 +6977,8 @@ function renderCadencia(){
             {label:'Objetivo +5% '+obj,data:conCadencia.map(function(){return obj;}),borderColor:'rgba(0,196,106,0.5)',borderWidth:1,borderDash:[4,4],pointRadius:0}
           ]},
         options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
-          x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}},
-          y:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}}
+          x:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},
+          y:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}}
         }}
       });
     },80);
@@ -6818,8 +7150,8 @@ function renderACWR(){
           {label:'Límite bajo 0.8',data:semanasData.vals.map(function(){return 0.8;}),borderColor:'rgba(0,196,106,0.5)',borderWidth:1,borderDash:[4,4],pointRadius:0,fill:false}
         ]},
         options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
-          x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}},
-          y:{min:0,max:Math.max(2,Math.ceil((Math.max.apply(null,semanasData.vals)+0.1)*10)/10),ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}}
+          x:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},
+          y:{min:0,max:Math.max(2,Math.ceil((Math.max.apply(null,semanasData.vals)+0.1)*10)/10),ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}}
         }}
       });
     },80);
@@ -6880,8 +7212,8 @@ function renderCorrelacionCargaDolor(){
     type:'scatter',
     data:{datasets:[{label:'Carga→Dolor+24h',data:pares.map(function(p){return{x:p.x,y:p.y};}),backgroundColor:pares.map(function(p){return p.y<=2?'rgba(0,196,106,0.8)':p.y<=5?'rgba(255,214,0,0.8)':'rgba(255,68,68,0.8)';}),pointRadius:5}]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
-      x:{title:{display:true,text:'Carga del día',color:'#888',font:{size:9}},ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}},
-      y:{min:0,max:10,title:{display:true,text:'Dolor +24h',color:'#888',font:{size:9}},ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}}
+      x:{title:{display:true,text:'Carga del día',color:'#888',font:{size:9}},ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},
+      y:{min:0,max:10,title:{display:true,text:'Dolor +24h',color:'#888',font:{size:9}},ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}}
     }}
   });
 
@@ -6919,21 +7251,7 @@ function renderDashboard(){
   var ipdData=calcularIPD();
   var ipdMiniEl=document.getElementById('ipdMiniBloque');
   if(ipdMiniEl){
-    var estadoTxt=ipdData.ipd>=90?'Óptimo — día ideal para carga alta':ipdData.ipd>=75?'Listo para entrenar':ipdData.ipd>=60?'Precaución — reduce intensidad':ipdData.ipd>=40?'Solo trabajo suave hoy':'Descanso activo recomendado';
-    var ipdHtml='<div class="ipd-mini '+(ipdData.ipd>=75?'ok':ipdData.ipd>=40?'warn':'alert')+'" style="border:1px solid '+(ipdData.ipd>=75?'var(--verde)':ipdData.ipd>=40?'var(--amarillo)':'var(--rojo)')+';">';
-    ipdHtml+='<div class="ipd-mini-num '+(ipdData.ipd>=75?'ok':ipdData.ipd>=40?'warn':'alert')+'">'+ipdData.ipd+'</div>';
-    ipdHtml+='<div class="ipd-mini-info"><div class="ipd-mini-lbl">IPD — Índice de Preparación</div><div class="ipd-mini-sub">'+estadoTxt+'</div></div>';
-    // Barras compactas
-    ipdHtml+='<div style="display:flex;gap:3px;align-items:flex-end;height:24px">';
-    ipdData.componentes.forEach(function(c){
-      if(c.pct===null)return;
-      var color=c.cls==='ok'?'var(--verde)':c.cls==='warn'?'var(--amarillo)':c.cls==='alert'?'var(--rojo)':'var(--bg3)';
-      var h2=Math.max(4,Math.round(c.pct/100*24));
-      ipdHtml+='<div style="width:6px;height:'+h2+'px;background:'+color+';border-radius:8px;align-self:flex-end"></div>';
-    });
-    ipdHtml+='</div>';
-    ipdHtml+='</div>';
-    ipdMiniEl.innerHTML=ipdHtml;
+    ipdMiniEl.innerHTML=heroHoy(ipdData);
   }
   bloque.style.display='block';
 
@@ -6969,7 +7287,7 @@ function renderDashboard(){
 
   // Tarjeta ACWR
   html+='<div class="dash-card '+acwrClase+'">';
-  html+='<div class="dash-card-label">ACWR</div>';
+  html+='<div class="dash-card-label">Carga (ACWR)</div>';
   html+='<div class="dash-card-val '+acwrClase+'">'+(acwr||'—')+'</div>';
   html+='<div class="dash-card-sub">'+(acwr===0?'Sin historial crónico':acwr<0.8?'Subcarga':acwr<=1.3?'Zona óptima':acwr<=1.5?'Zona de alerta':'Riesgo de lesión')+'</div>';
   html+='</div>';
@@ -6987,14 +7305,14 @@ function renderDashboard(){
 
   // Tarjeta EPOC/Fatiga
   html+='<div class="dash-card '+(epocClase||'')+'">';
-  html+='<div class="dash-card-label">Fatiga neuromusc. (7d)</div>';
+  html+='<div class="dash-card-label">Fatiga 7 días</div>';
   html+='<div class="dash-card-val '+(epocClase||'')+'">'+(epoc7>0?epoc7:'—')+'</div>';
   html+='<div class="dash-card-sub">'+(epoc7>0?'EPOC acumulado':'Sin EPOC registrado')+'</div>';
   html+='</div>';
 
   // Tarjeta Balance
   html+='<div class="dash-card '+(balClase||'')+'">';
-  html+='<div class="dash-card-label">Asimetría GCT</div>';
+  html+='<div class="dash-card-label">Asimetría al correr</div>';
   html+='<div class="dash-card-val '+(balClase||'')+'">'+(balDesv!==null?balDesv.toFixed(1)+'%':'—')+'</div>';
   html+='<div class="dash-card-sub">'+(balDesv===null?'Sin datos de balance':!_bal.esReciente?'⏱️ Dato de hace '+_bal.diasAntiguedad+' días (no actual)':balDesv<=3?'Zona segura':balDesv<=5?'Vigilancia':'⚠️ Por encima del umbral')+'</div>';
   html+='</div>';
@@ -7121,7 +7439,7 @@ function renderFatigaNeuromuscular(){
         type:'bar',
         data:{labels:ultimas.map(function(e){return new Date(e.date).toLocaleDateString('es-ES',{day:'numeric',month:'short'});}),
           datasets:[{data:ultimas.map(function(e){return e.epoc;}),backgroundColor:ultimas.map(function(e){return e.epoc<epocSesionMedia*0.8?'rgba(0,196,106,0.7)':e.epoc<epocSesionMedia*1.3?'rgba(255,214,0,0.7)':'rgba(255,68,68,0.7)';}),borderRadius:3}]},
-        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}},y:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'},title:{display:true,text:'EPOC',color:'#888',font:{size:9}}}}}
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')}},y:{ticks:{color:cssVar('--txt2','#9BA2A6'),font:{size:9}},grid:{color:cssVar('--linea','#272B2F')},title:{display:true,text:'EPOC',color:'#888',font:{size:9}}}}}
       });
     },80);
   }
@@ -9188,7 +9506,7 @@ function renderRTSProtocolo(){
     fuerzaLSI?fuerzaLSI+'%':'—',fuerzaClase,
     !fuerzaLSI?'Realizar test':_fz.objetiva?'Actualizar':'Hacer test con kilos',
     "abrirModalRTS('modalFuerza')",
-    '<span class="rts-auto-badge">MANUAL</span>',
+    '<span class="rts-auto-badge">Manual</span>',
     _fz.txt);
 
   // C2 Hop Tests
@@ -9196,25 +9514,25 @@ function renderRTSProtocolo(){
     hopLSI?hopLSI+'%':'—',hopClase,
     !hopLSI?'Realizar test':'Actualizar',
     "abrirModalRTS('modalHop')",
-    '<span class="rts-auto-badge">MANUAL</span>',
+    '<span class="rts-auto-badge">Manual</span>',
     hopLSI?(_hp.detalle?'Peor test '+hopLSI+'% · '+_hp.detalle:'Peor test: '+hopLSI+'% (registro antiguo, repite el test para ver el detalle)')+(_hp.tests&&_hp.tests<4?' · '+_hp.tests+'/4 tests':''):null);
 
   // C3 ACWR
   html+=rtsCriterioHTML('📊','ACWR estable 3 semanas','Media 0.8-1.3 en 3 semanas y ninguna >1.5',
     acwrVal||'—',acwrClase,null,null,
-    '<span class="rts-auto-badge">AUTO</span>',
+    '<span class="rts-auto-badge">Automático</span>',
     acwrSemanas.semanas>0?('Media: '+(acwrVal||'—')+(detalleACWRHito1(acwrSemanas)||'')):'Sin datos suficientes');
 
   // C4 Dolor
   html+=rtsCriterioHTML('🦵','Dolor ≤2/10 — 4 semanas','Sin picos inflamatorios ni mecánicos',
     dolorMax!==null?dolorMax+'/10 máx':'—',dolorClase,null,null,
-    '<span class="rts-auto-badge">AUTO</span>',
+    '<span class="rts-auto-badge">Automático</span>',
     notasHace4s.length?notasHace4s.length+' registros · Media: '+(dolorMed4s||'—')+'/10':'Sin registros en 4 semanas');
 
   // C5 Asimetría
   html+=rtsCriterioHTML('⚖️','Asimetría GCT <3%','Balance simétrico en carrera',
     balDesv!==null?balDesv.toFixed(1)+'%':'—',balClase,null,null,
-    '<span class="rts-auto-badge">AUTO</span>',
+    '<span class="rts-auto-badge">Automático</span>',
     ultBal?'Sesión: izq '+ultBal.balIzq+'% · der '+(100-ultBal.balIzq)+'% · hace '+_bal.diasAntiguedad+' día'+(_bal.diasAntiguedad===1?'':'s')+(!_bal.esReciente?' ⏱️ desactualizado, importa un JSON reciente':''):'Sin datos de balance (solo disponible en import JSON de Suunto)');
 
   // C6 ACL-RSI
@@ -9222,7 +9540,7 @@ function renderRTSProtocolo(){
     rsiScore?rsiScore+'/100':'—',rsiClase,
     !rsiScore?'Realizar test':'Repetir',
     "abrirModalRTS('modalRSI')",
-    '<span class="rts-auto-badge">MANUAL</span>',
+    '<span class="rts-auto-badge">Manual</span>',
     rsiScore?'Score: '+rsiScore+'/100 · Umbral seguro: 65':null);
 
   document.getElementById('rtsCriterios').innerHTML=html;
@@ -9613,7 +9931,7 @@ function generarInformeRTS(){
     <span class="reg-manual-label">¿Cómo fue la rodilla?</span>
     <div class="reg-rodilla-btns" id="regRodillaGrid">
       <button class="reg-rodilla-btn" data-rodilla="ok" onclick="selRegRodilla(this)">✅ Sin molestias — todo bien</button>
-      <button class="reg-rodilla-btn" data-rodilla="warn" onclick="selRegRodilla(this)">⚡ Algo de molestia — leve, cede</button>
+      <button class="reg-rodilla-btn" data-rodilla="warn" onclick="selRegRodilla(this)">🟡 Algo de molestia — leve, cede</button>
       <button class="reg-rodilla-btn" data-rodilla="alert" onclick="selRegRodilla(this)">🔴 Dolor notable — me afectó</button>
     </div>
 
